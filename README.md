@@ -5,7 +5,7 @@
 > 2. Run every code block yourself (`pip install "fastapi[standard]" "sqlalchemy[asyncio]" aiosqlite pydantic-settings pyjwt "pwdlib[argon2]" pytest pytest-asyncio`), then try to answer the interview questions before you open the answers.
 > 3. Before an interview, read Part 14 (questions, spot-the-bug, cheat sheet), then go back to any section you could not explain out loud.
 
-**Levels:** 🟢 Basic · 🟡 Intermediate · 🔴 Advanced
+**Levels:** every section is tagged (Basic), (Intermediate) or (Advanced).
 **Versions:** written for Python 3.11+. Every complete example was run on FastAPI 0.168, Starlette 1.10, Pydantic 2.14 and SQLAlchemy 2.1. Where a feature is newer than you might expect, the section says so.
 
 **About the code:** complete examples run as they are. The short ❌/✅ snippets under *Pitfalls* are fragments that show only the lines that matter.
@@ -15,104 +15,104 @@
 ## Table of Contents
 
 **[Part 1 — How FastAPI works](#part-1)**
-- [1.1 🟢 What FastAPI is built on: Starlette + Pydantic + ASGI, and Uvicorn](#s1-1)
-- [1.2 🟡 `async def` vs `def` endpoints](#s1-2)
-- [1.3 🟡 The request lifecycle](#s1-3)
-- [1.4 🟢 Automatic OpenAPI / Swagger / ReDoc](#s1-4)
+- [1.1 (Basic) What FastAPI is built on: Starlette + Pydantic + ASGI, and Uvicorn](#s1-1)
+- [1.2 (Intermediate) `async def` vs `def` endpoints](#s1-2)
+- [1.3 (Intermediate) The request lifecycle](#s1-3)
+- [1.4 (Basic) Automatic OpenAPI / Swagger / ReDoc](#s1-4)
 
 **[Part 2 — Routing & parameters](#part-2)**
-- [2.1 🟢 Path operations, HTTP methods, status codes](#s2-1)
-- [2.2 🟢 Path params, type conversion, `Enum`, path converters](#s2-2)
-- [2.3 🟢 Query params and `Query()` validation](#s2-3)
-- [2.4 🟡 Body, multiple bodies, `Body(embed=True)`, `Form`, `File`, `UploadFile`](#s2-4)
-- [2.5 🟢 Headers and cookies](#s2-5)
-- [2.6 🟡 The `Annotated` style](#s2-6)
-- [2.7 🟡 `APIRouter` and API versioning](#s2-7)
-- [2.8 🟡 Project layout for a large app](#s2-8)
+- [2.1 (Basic) Path operations, HTTP methods, status codes](#s2-1)
+- [2.2 (Basic) Path params, type conversion, `Enum`, path converters](#s2-2)
+- [2.3 (Basic) Query params and `Query()` validation](#s2-3)
+- [2.4 (Intermediate) Body, multiple bodies, `Body(embed=True)`, `Form`, `File`, `UploadFile`](#s2-4)
+- [2.5 (Basic) Headers and cookies](#s2-5)
+- [2.6 (Intermediate) The `Annotated` style](#s2-6)
+- [2.7 (Intermediate) `APIRouter` and API versioning](#s2-7)
+- [2.8 (Intermediate) Project layout for a large app](#s2-8)
 
 **[Part 3 — Pydantic v2 for FastAPI](#part-3)**
-- [3.1 🟢 `BaseModel`, `Field`, defaults, constraints](#s3-1)
-- [3.2 🟡 Validators: `field_validator`, `model_validator`](#s3-2)
-- [3.3 🟡 Nested models, `Literal`, unions, discriminated unions](#s3-3)
-- [3.4 🟡 Serialization](#s3-4)
-- [3.5 🟡 `model_config`](#s3-5)
-- [3.6 🔴 Generic response models](#s3-6)
-- [3.7 🟢 `pydantic-settings`](#s3-7)
-- [3.8 🟡 Pydantic v1 → v2 differences](#s3-8)
+- [3.1 (Basic) `BaseModel`, `Field`, defaults, constraints](#s3-1)
+- [3.2 (Intermediate) Validators: `field_validator`, `model_validator`](#s3-2)
+- [3.3 (Intermediate) Nested models, `Literal`, unions, discriminated unions](#s3-3)
+- [3.4 (Intermediate) Serialization](#s3-4)
+- [3.5 (Intermediate) `model_config`](#s3-5)
+- [3.6 (Advanced) Generic response models](#s3-6)
+- [3.7 (Basic) `pydantic-settings`](#s3-7)
+- [3.8 (Intermediate) Pydantic v1 → v2 differences](#s3-8)
 
 **[Part 4 — Responses](#part-4)**
-- [4.1 🟢 `response_model` and In / Out / DB schemas](#s4-1)
-- [4.2 🟡 Return types as response models](#s4-2)
-- [4.3 🟡 Response classes](#s4-3)
-- [4.4 🟡 Status codes, headers, `Response` parameter, `responses=`](#s4-4)
-- [4.5 🟡 `jsonable_encoder`](#s4-5)
+- [4.1 (Basic) `response_model` and In / Out / DB schemas](#s4-1)
+- [4.2 (Intermediate) Return types as response models](#s4-2)
+- [4.3 (Intermediate) Response classes](#s4-3)
+- [4.4 (Intermediate) Status codes, headers, `Response` parameter, `responses=`](#s4-4)
+- [4.5 (Intermediate) `jsonable_encoder`](#s4-5)
 
 **[Part 5 — Dependency injection](#part-5)**
-- [5.1 🟢 `Depends` basics](#s5-1)
-- [5.2 🟡 Sub-dependencies and the dependency graph](#s5-2)
-- [5.3 🟡 Per-request caching, `use_cache=False`](#s5-3)
-- [5.4 🔴 `yield` dependencies](#s5-4)
-- [5.5 🟡 Class-based and callable dependencies](#s5-5)
-- [5.6 🟡 Path-operation, router and app dependencies](#s5-6)
-- [5.7 🔴 `Security()` vs `Depends()`, scopes](#s5-7)
-- [5.8 🟡 Overriding dependencies](#s5-8)
-- [5.9 🟡 Common DI patterns](#s5-9)
+- [5.1 (Basic) `Depends` basics](#s5-1)
+- [5.2 (Intermediate) Sub-dependencies and the dependency graph](#s5-2)
+- [5.3 (Intermediate) Per-request caching, `use_cache=False`](#s5-3)
+- [5.4 (Advanced) `yield` dependencies](#s5-4)
+- [5.5 (Intermediate) Class-based and callable dependencies](#s5-5)
+- [5.6 (Intermediate) Path-operation, router and app dependencies](#s5-6)
+- [5.7 (Advanced) `Security()` vs `Depends()`, scopes](#s5-7)
+- [5.8 (Intermediate) Overriding dependencies](#s5-8)
+- [5.9 (Intermediate) Common DI patterns](#s5-9)
 
 **[Part 6 — Errors & validation](#part-6)**
-- [6.1 🟢 `HTTPException`](#s6-1)
-- [6.2 🟡 Custom exceptions + `@app.exception_handler`](#s6-2)
-- [6.3 🟡 Overriding `RequestValidationError`](#s6-3)
-- [6.4 🟡 Starlette vs FastAPI `HTTPException`](#s6-4)
-- [6.5 🔴 Domain errors → HTTP errors](#s6-5)
+- [6.1 (Basic) `HTTPException`](#s6-1)
+- [6.2 (Intermediate) Custom exceptions + `@app.exception_handler`](#s6-2)
+- [6.3 (Intermediate) Overriding `RequestValidationError`](#s6-3)
+- [6.4 (Intermediate) Starlette vs FastAPI `HTTPException`](#s6-4)
+- [6.5 (Advanced) Domain errors → HTTP errors](#s6-5)
 
 **[Part 7 — Databases in FastAPI](#part-7)**
-- [7.1 🟡 SQLAlchemy 2.0 async setup](#s7-1)
-- [7.2 🟢 ORM ↔ Pydantic conversion](#s7-2)
-- [7.3 🟡 CRUD done properly](#s7-3)
-- [7.4 🔴 Transactions and rollbacks in dependencies](#s7-4)
-- [7.5 🔴 Avoiding blocking DB calls](#s7-5)
-- [7.6 🟡 Pagination & filtering dependencies](#s7-6)
-- [7.7 🟡 SQLModel](#s7-7)
-- [7.8 🟡 Alembic](#s7-8)
+- [7.1 (Intermediate) SQLAlchemy 2.0 async setup](#s7-1)
+- [7.2 (Basic) ORM ↔ Pydantic conversion](#s7-2)
+- [7.3 (Intermediate) CRUD done properly](#s7-3)
+- [7.4 (Advanced) Transactions and rollbacks in dependencies](#s7-4)
+- [7.5 (Advanced) Avoiding blocking DB calls](#s7-5)
+- [7.6 (Intermediate) Pagination & filtering dependencies](#s7-6)
+- [7.7 (Intermediate) SQLModel](#s7-7)
+- [7.8 (Intermediate) Alembic](#s7-8)
 
 **[Part 8 — Security in FastAPI](#part-8)**
-- [8.1 🟡 `fastapi.security` utilities](#s8-1)
-- [8.2 🔴 Password hashing and JWT login (access + refresh)](#s8-2)
-- [8.3 🟡 `get_current_user` / `get_current_active_user`](#s8-3)
-- [8.4 🔴 Roles, permissions, `SecurityScopes`](#s8-4)
-- [8.5 🟡 CORS, TrustedHost, HTTPSRedirect](#s8-5)
-- [8.6 🔴 Rate limiting and webhook signatures](#s8-6)
+- [8.1 (Intermediate) `fastapi.security` utilities](#s8-1)
+- [8.2 (Advanced) Password hashing and JWT login (access + refresh)](#s8-2)
+- [8.3 (Intermediate) `get_current_user` / `get_current_active_user`](#s8-3)
+- [8.4 (Advanced) Roles, permissions, `SecurityScopes`](#s8-4)
+- [8.5 (Intermediate) CORS, TrustedHost, HTTPSRedirect](#s8-5)
+- [8.6 (Advanced) Rate limiting and webhook signatures](#s8-6)
 
 **[Part 9 — Middleware, lifespan & app state](#part-9)**
-- [9.1 🟡 `lifespan`](#s9-1)
-- [9.2 🟡 `app.state` and `request.state`](#s9-2)
-- [9.3 🔴 Custom middleware: decorator, `BaseHTTPMiddleware`, pure ASGI](#s9-3)
-- [9.4 🔴 Request IDs, timing, logging with `contextvars`](#s9-4)
-- [9.5 🟡 `GZipMiddleware` and middleware order](#s9-5)
+- [9.1 (Intermediate) `lifespan`](#s9-1)
+- [9.2 (Intermediate) `app.state` and `request.state`](#s9-2)
+- [9.3 (Advanced) Custom middleware: decorator, `BaseHTTPMiddleware`, pure ASGI](#s9-3)
+- [9.4 (Advanced) Request IDs, timing, logging with `contextvars`](#s9-4)
+- [9.5 (Intermediate) `GZipMiddleware` and middleware order](#s9-5)
 
 **[Part 10 — Async features](#part-10)**
-- [10.1 🟡 `BackgroundTasks`](#s10-1)
-- [10.2 🔴 WebSockets](#s10-2)
-- [10.3 🟡 Server-Sent Events and `StreamingResponse`](#s10-3)
-- [10.4 🟡 Shared `httpx.AsyncClient`](#s10-4)
-- [10.5 🟡 File uploads](#s10-5)
-- [10.6 🔴 Concurrency inside an endpoint](#s10-6)
+- [10.1 (Intermediate) `BackgroundTasks`](#s10-1)
+- [10.2 (Advanced) WebSockets](#s10-2)
+- [10.3 (Intermediate) Server-Sent Events and `StreamingResponse`](#s10-3)
+- [10.4 (Intermediate) Shared `httpx.AsyncClient`](#s10-4)
+- [10.5 (Intermediate) File uploads](#s10-5)
+- [10.6 (Advanced) Concurrency inside an endpoint](#s10-6)
 
 **[Part 11 — Testing FastAPI apps](#part-11)**
-- [11.1 🟢 `TestClient`](#s11-1)
-- [11.2 🟡 Async tests with `httpx.AsyncClient`](#s11-2)
-- [11.3 🔴 Test database and per-test rollback](#s11-3)
-- [11.4 🔴 Testing auth, WebSockets, background tasks, handlers](#s11-4)
-- [11.5 🟡 Fixtures and factories](#s11-5)
+- [11.1 (Basic) `TestClient`](#s11-1)
+- [11.2 (Intermediate) Async tests with `httpx.AsyncClient`](#s11-2)
+- [11.3 (Advanced) Test database and per-test rollback](#s11-3)
+- [11.4 (Advanced) Testing auth, WebSockets, background tasks, handlers](#s11-4)
+- [11.5 (Intermediate) Fixtures and factories](#s11-5)
 
 **[Part 12 — Advanced FastAPI](#part-12)**
-- [12.1 🔴 Custom `APIRoute` classes](#s12-1)
-- [12.2 🟡 Sub-applications and `app.mount`](#s12-2)
-- [12.3 🟡 OpenAPI customisation](#s12-3)
-- [12.4 🟡 Generating API clients](#s12-4)
-- [12.5 🔴 Performance tuning](#s12-5)
-- [12.6 🟡 Running in production](#s12-6)
-- [12.7 🔴 AWS Lambda with Mangum](#s12-7)
+- [12.1 (Advanced) Custom `APIRoute` classes](#s12-1)
+- [12.2 (Intermediate) Sub-applications and `app.mount`](#s12-2)
+- [12.3 (Intermediate) OpenAPI customisation](#s12-3)
+- [12.4 (Intermediate) Generating API clients](#s12-4)
+- [12.5 (Advanced) Performance tuning](#s12-5)
+- [12.6 (Intermediate) Running in production](#s12-6)
+- [12.7 (Advanced) AWS Lambda with Mangum](#s12-7)
 
 **[Part 13 — Capstone: the messaging API end to end](#part-13)**
 
@@ -124,7 +124,7 @@
 
 **Appendices**
 - [A — Glossary](#appendix-a)
-- [B — Index of 🐍 Python one-liners](#appendix-b)
+- [B — Index of Python one-liners](#appendix-b)
 - [C — Ecosystem libraries](#appendix-c)
 - [D — Official docs](#appendix-d)
 
@@ -136,7 +136,7 @@
 FastAPI is easy to use, and that can hide how it works. Interviewers test this part most, because it tells them whether you can debug a slow or broken FastAPI app or only write routes.
 
 <a id="s1-1"></a>
-### 1.1 🟢 What FastAPI is built on: Starlette + Pydantic + ASGI, and how Uvicorn runs it
+### 1.1 (Basic) What FastAPI is built on: Starlette + Pydantic + ASGI, and how Uvicorn runs it
 
 #### Concept
 FastAPI is a thin layer that joins two libraries:
@@ -173,15 +173,15 @@ async def raw_asgi_app(scope: dict, receive, send) -> None:
                 "headers": [(b"content-type", b"application/json")]})
     await send({"type": "http.response.body", "body": b'{"status":"ok"}'})
 ```
-> 🐍 **`@decorator`** — a function that takes another function and returns a changed or registered version of it; `@app.get(...)` registers `health` as a route.
+> Python: **`@decorator`** — a function that takes another function and returns a changed or registered version of it; `@app.get(...)` registers `health` as a route.
 >
-> 🐍 **`async def`** — defines a coroutine function: calling it returns a coroutine object that only runs when awaited by the event loop.
+> Python: **`async def`** — defines a coroutine function: calling it returns a coroutine object that only runs when awaited by the event loop.
 >
-> 🐍 **`await`** — pauses this coroutine until the awaited thing finishes, letting the event loop run other work in the meantime.
+> Python: **`await`** — pauses this coroutine until the awaited thing finishes, letting the event loop run other work in the meantime.
 >
-> 🐍 **type hints** (`-> dict[str, str]`) — annotations that describe types; Python ignores them at runtime, but FastAPI reads them to validate and document.
+> Python: **type hints** (`-> dict[str, str]`) — annotations that describe types; Python ignores them at runtime, but FastAPI reads them to validate and document.
 >
-> 🐍 **`assert`** — raises `AssertionError` if the condition is false; used here as a sanity check.
+> Python: **`assert`** — raises `AssertionError` if the condition is false; used here as a sanity check.
 
 Run it:
 ```bash
@@ -244,7 +244,7 @@ Uvicorn parses HTTP and calls `app(scope, receive, send)`. Starlette runs the mi
 ---
 
 <a id="s1-2"></a>
-### 1.2 🟡 `async def` vs `def` endpoints: event loop vs thread pool, what blocks, `run_in_threadpool`
+### 1.2 (Intermediate) `async def` vs `def` endpoints: event loop vs thread pool, what blocks, `run_in_threadpool`
 
 #### Concept
 FastAPI accepts both kinds of endpoint and runs them differently:
@@ -296,13 +296,13 @@ async def async_ok(name: str) -> dict[str, str]:
     text = await run_in_threadpool(render_template_slowly, name)  # ✅ off-loads
     return {"text": text}
 ```
-> 🐍 **`asyncio`** — the standard library for async I/O: event loop, tasks, `sleep`, `gather`, timeouts.
+> Python: **`asyncio`** — the standard library for async I/O: event loop, tasks, `sleep`, `gather`, timeouts.
 >
-> 🐍 **`time.sleep(s)`** — pauses the **whole thread** for `s` seconds (blocking).
+> Python: **`time.sleep(s)`** — pauses the **whole thread** for `s` seconds (blocking).
 >
-> 🐍 **`asyncio.sleep(s)`** — pauses only the **current coroutine** for `s` seconds and lets the loop run others.
+> Python: **`asyncio.sleep(s)`** — pauses only the **current coroutine** for `s` seconds and lets the loop run others.
 >
-> 🐍 **f-string** (`f"Hello {name}!"`) — a string literal that inserts the values of expressions in `{}`.
+> Python: **f-string** (`f"Hello {name}!"`) — a string literal that inserts the values of expressions in `{}`.
 
 Try it: send 10 requests at once to `/bad/...`. They take about 10 s in total, because they run one after another. `/sync/...` and `/async/...` take about 1 s.
 
@@ -371,7 +371,7 @@ Yes. Each dependency is checked separately: `def` dependencies run in the thread
 ---
 
 <a id="s1-3"></a>
-### 1.3 🟡 Request lifecycle in FastAPI
+### 1.3 (Intermediate) Request lifecycle in FastAPI
 
 #### Concept
 Every HTTP request goes through the same pipeline. Knowing the order tells you where to put each piece of logic, and why a validation error never reaches your endpoint.
@@ -426,11 +426,11 @@ async def read_conversation(conversation_id: int, db: str = Depends(get_db)) -> 
     print("3. endpoint")                        # conversation_id already an int
     return {"id": conversation_id, "db": db}    # 4. serialised after return
 ```
-> 🐍 **`time.perf_counter()`** — a high-resolution clock for measuring elapsed time.
+> Python: **`time.perf_counter()`** — a high-resolution clock for measuring elapsed time.
 >
-> 🐍 **`yield`** — turns a function into a generator that pauses at `yield` and continues later; FastAPI uses the code after `yield` as cleanup.
+> Python: **`yield`** — turns a function into a generator that pauses at `yield` and continues later; FastAPI uses the code after `yield` as cleanup.
 >
-> 🐍 **`print()`** — writes text to standard output.
+> Python: **`print()`** — writes text to standard output.
 
 Calling `/conversations/abc` prints only "1" and "5": the router matched, but validation failed before the endpoint ran.
 
@@ -487,7 +487,7 @@ Usually a dependency. It is per-route, shows up in OpenAPI (the Swagger "Authori
 ---
 
 <a id="s1-4"></a>
-### 1.4 🟢 Automatic OpenAPI / Swagger / ReDoc
+### 1.4 (Basic) Automatic OpenAPI / Swagger / ReDoc
 
 #### Concept
 FastAPI builds an **OpenAPI 3.1** schema (a JSON description of every endpoint, parameter, body and response) from your type hints and Pydantic models. It serves:
@@ -530,11 +530,11 @@ async def send_message(payload: MessageIn) -> MessageOut:
     """Send a message to a conversation. **Markdown** works here."""
     return MessageOut(id=1, **payload.model_dump())
 ```
-> 🐍 **class inheritance** (`class MessageOut(MessageIn)`) — the new class gets every field and method of the parent and can add more.
+> Python: **class inheritance** (`class MessageOut(MessageIn)`) — the new class gets every field and method of the parent and can add more.
 >
-> 🐍 **docstring** — a string literal right under `def`/`class`; FastAPI uses it as the endpoint description.
+> Python: **docstring** — a string literal right under `def`/`class`; FastAPI uses it as the endpoint description.
 >
-> 🐍 **`**dict` unpacking** — passes a dict's items as keyword arguments.
+> Python: **`**dict` unpacking** — passes a dict's items as keyword arguments.
 
 Open `/docs`: the body has a sample (`"Hi there!"`), the limits (1–2000) and a 201 response with the `MessageOut` schema.
 
@@ -610,7 +610,7 @@ FastAPI decides where each value comes from by looking at the parameter: its nam
 | `Request`, `Response`, `BackgroundTasks`, `WebSocket`, `SecurityScopes` | Injected by FastAPI |
 
 <a id="s2-1"></a>
-### 2.1 🟢 Path operations, HTTP methods, status codes, the `status` module
+### 2.1 (Basic) Path operations, HTTP methods, status codes, the `status` module
 
 #### Concept
 A **path operation** is one path plus one HTTP method, handled by one function. FastAPI has a decorator for each method: `@app.get`, `.post`, `.put`, `.patch`, `.delete`, `.options`, `.head`, `.trace`, plus `@app.api_route(methods=[...])` for several methods at once.
@@ -651,11 +651,11 @@ async def create_message(body: str) -> dict:
 async def delete_message(message_id: int) -> None:
     MESSAGES.pop(message_id, None)          # 204 must have no body: return None
 ```
-> 🐍 **`raise`** — throws an exception, which stops the function and travels up the call stack until something catches it.
+> Python: **`raise`** — throws an exception, which stops the function and travels up the call stack until something catches it.
 >
-> 🐍 **`dict.pop(key, default)`** — removes a key and returns its value, or `default` if the key isn't there.
+> Python: **`dict.pop(key, default)`** — removes a key and returns its value, or `default` if the key isn't there.
 >
-> 🐍 **`max(iterable, default=0)`** — the largest item, or `default` if the iterable is empty.
+> Python: **`max(iterable, default=0)`** — the largest item, or `default` if the iterable is empty.
 
 #### Under the hood
 - `@app.get(path, ...)` calls `app.router.add_api_route(path, func, methods=["GET"], ...)`, which creates an `APIRoute`. The route compiles the path to a regex and builds the function's dependency tree (`Dependant`) **once, when the app starts**.
@@ -707,7 +707,7 @@ PUT replaces the whole resource (the client sends every field). PATCH changes on
 ---
 
 <a id="s2-2"></a>
-### 2.2 🟢 Path params, type conversion, `Enum` params, path converters
+### 2.2 (Basic) Path params, type conversion, `Enum` params, path converters
 
 #### Concept
 Path params are the `{placeholders}` in a path. FastAPI converts each one to the type in its hint and returns **422** if it can't. Use `Path()` to add checks (`gt`, `ge`, `lt`, `le`, `min_length`, `pattern`). Use an `Enum` to accept only a fixed set of values, which also shows up as a dropdown in Swagger. A Starlette **path converter** such as `{file_path:path}` lets one parameter match slashes.
@@ -749,13 +749,13 @@ async def read_folder(user_id: int, folder: Folder) -> dict:
 async def read_attachment(file_path: str) -> dict:
     return {"file_path": file_path}
 ```
-> 🐍 **`Enum`** — a class whose members are a fixed set of named constants (`Folder.inbox`).
+> Python: **`Enum`** — a class whose members are a fixed set of named constants (`Folder.inbox`).
 >
-> 🐍 **`class Folder(str, Enum)`** — mixing in `str` makes each member a real string too, so it serialises to JSON as `"inbox"`.
+> Python: **`class Folder(str, Enum)`** — mixing in `str` makes each member a real string too, so it serialises to JSON as `"inbox"`.
 >
-> 🐍 **`Annotated[T, extra]`** — a type hint that is `T` for type checkers but carries extra metadata (here `Path(...)`) that FastAPI reads.
+> Python: **`Annotated[T, extra]`** — a type hint that is `T` for type checkers but carries extra metadata (here `Path(...)`) that FastAPI reads.
 >
-> 🐍 **`is`** — checks that two names point to the very same object; the usual way to compare enum members.
+> Python: **`is`** — checks that two names point to the very same object; the usual way to compare enum members.
 
 #### Under the hood
 - Starlette compiles `/users/{user_id}` to a regex. Converters (`str` (default), `int`, `float`, `uuid`, `path`) change that regex, and `path` matches `.*`. The value that comes out is still validated by Pydantic using your type hint.
@@ -810,7 +810,7 @@ No. Path params are always required. For optional segments, register two routes 
 ---
 
 <a id="s2-3"></a>
-### 2.3 🟢 Query params: optional, defaults, lists, `Query()` validation
+### 2.3 (Basic) Query params: optional, defaults, lists, `Query()` validation
 
 #### Concept
 Any simple-typed function parameter that isn't in the path is a **query parameter** (`?limit=20&q=hi`).
@@ -856,11 +856,11 @@ class ConversationFilter(BaseModel):
 async def list_conversations(filters: Annotated[ConversationFilter, Query()]) -> dict:
     return filters.model_dump()
 ```
-> 🐍 **`X | None`** — a union type: the value is `X` or `None` (Python 3.10+ syntax for `Optional[X]`).
+> Python: **`X | None`** — a union type: the value is `X` or `None` (Python 3.10+ syntax for `Optional[X]`).
 >
-> 🐍 **`list[str]`** — a list of strings; built-in generic syntax from Python 3.9+.
+> Python: **`list[str]`** — a list of strings; built-in generic syntax from Python 3.9+.
 >
-> 🐍 **`Literal["a", "b"]`** — a type that only allows these exact values.
+> Python: **`Literal["a", "b"]`** — a type that only allows these exact values.
 
 Using `[]` as a default here is safe because FastAPI builds a **new** list for every request; a plain mutable default in normal Python functions is a classic bug (see 14.2).
 
@@ -920,7 +920,7 @@ Required: no default (`q: str`). Optional: a default (`q: str = "x"`, or `q: str
 ---
 
 <a id="s2-4"></a>
-### 2.4 🟡 Body, multiple bodies, `Body(embed=True)`, `Form`, `File`, `UploadFile`
+### 2.4 (Intermediate) Body, multiple bodies, `Body(embed=True)`, `Form`, `File`, `UploadFile`
 
 #### Concept
 - **JSON body**: declare a Pydantic model parameter.
@@ -982,11 +982,11 @@ async def upload(message_id: int, file: UploadFile,
 async def small_upload(avatar: Annotated[bytes, File(max_length=1_000_000)]) -> dict:
     return {"size": len(avatar)}             # whole file in memory: small files only
 ```
-> 🐍 **`str.replace(old, new)`** — returns a copy of the string with every `old` replaced by `new`.
+> Python: **`str.replace(old, new)`** — returns a copy of the string with every `old` replaced by `new`.
 >
-> 🐍 **`len(x)`** — the number of items (or bytes) in `x`.
+> Python: **`len(x)`** — the number of items (or bytes) in `x`.
 >
-> 🐍 **`1_000_000`** — underscores in number literals are ignored; they just make big numbers easier to read.
+> Python: **`1_000_000`** — underscores in number literals are ignored; they just make big numbers easier to read.
 
 #### Under the hood
 - FastAPI reads the body **once**. For JSON it runs `await request.json()`; with several body params it validates each key against its model. With exactly one model and `embed=False`, the whole JSON is that model.
@@ -1040,7 +1040,7 @@ An HTTP request body has one encoding: `application/json` or form/multipart. Fas
 ---
 
 <a id="s2-5"></a>
-### 2.5 🟢 Headers and cookies: `Header()`, `Cookie()`, setting them on responses
+### 2.5 (Basic) Headers and cookies: `Header()`, `Cookie()`, setting them on responses
 
 #### Concept
 - `Header()` reads request headers. FastAPI turns underscores into hyphens (`user_agent` → `User-Agent`) and header names are case-insensitive. Repeated headers → `list[str]`.
@@ -1122,7 +1122,7 @@ Type it as a list: `x_forwarded_for: Annotated[list[str] | None, Header()] = Non
 ---
 
 <a id="s2-6"></a>
-### 2.6 🟡 `Annotated` style for all params, and why it's recommended
+### 2.6 (Intermediate) `Annotated` style for all params, and why it's recommended
 
 #### Concept
 There are two ways to add parameter metadata:
@@ -1169,7 +1169,7 @@ async def list_messages(conversation_id: Annotated[int, Path(gt=0)],
                         user_id: CurrentUserId, limit: Limit = 20) -> dict:
     return {"conversation_id": conversation_id, "viewer": user_id, "limit": limit}
 ```
-> 🐍 **type alias** (`MessageId = Annotated[...]`) — giving a type a name by assigning it to a variable, so you can reuse it.
+> Python: **type alias** (`MessageId = Annotated[...]`) — giving a type a name by assigning it to a variable, so you can reuse it.
 
 #### Under the hood
 - FastAPI uses `typing.get_type_hints(include_extras=True)` and `get_args()` to split `Annotated[T, *metadata]`. It picks out the one FastAPI marker (`Query`, `Depends`, …). Other metadata (like Pydantic's `Field`, or `annotated_types.Gt`) goes to Pydantic as validation.
@@ -1213,7 +1213,7 @@ No. `Annotated[int, X]` is just `int` to Python and type checkers; the metadata 
 ---
 
 <a id="s2-7"></a>
-### 2.7 🟡 `APIRouter`: prefixes, tags, router-level dependencies, `include_router`, versioning
+### 2.7 (Intermediate) `APIRouter`: prefixes, tags, router-level dependencies, `include_router`, versioning
 
 #### Concept
 `APIRouter` is a group of routes you can put in its own module, then attach to the app (or to another router) with a prefix, tags, dependencies and shared responses. It's the "Blueprint" of FastAPI. Versioning is usually done by prefix: `/api/v1`, `/api/v2`.
@@ -1304,7 +1304,7 @@ Yes. `router.include_router(sub_router)` works at any depth, and the prefixes ad
 ---
 
 <a id="s2-8"></a>
-### 2.8 🟡 Project layout for a large FastAPI app
+### 2.8 (Intermediate) Project layout for a large FastAPI app
 
 #### Concept
 FastAPI doesn't force a structure. This is the layout most production teams end up with, and the one the capstone (Part 13) uses:
@@ -1360,9 +1360,9 @@ async def list_messages(conversation_id: int) -> list[str]:
         raise ConversationNotFound(conversation_id)
     return _CONVERSATIONS[conversation_id]
 ```
-> 🐍 **`class X(Exception)`** — defines your own exception type by inheriting from the built-in `Exception`.
+> Python: **`class X(Exception)`** — defines your own exception type by inheriting from the built-in `Exception`.
 >
-> 🐍 **`pass`** — a statement that does nothing; used where Python needs a body.
+> Python: **`pass`** — a statement that does nothing; used where Python needs a body.
 
 ```python
 # app/api/routes/messages.py
@@ -1380,7 +1380,7 @@ async def list_messages(conversation_id: int) -> list[str]:
     except service.ConversationNotFound:
         raise HTTPException(status_code=404, detail="Conversation not found")
 ```
-> 🐍 **`try` / `except`** — runs code and catches a named exception type if it is raised, so you can handle it.
+> Python: **`try` / `except`** — runs code and catches a named exception type if it is raised, so you can handle it.
 
 ```python
 # app/main.py
@@ -1451,7 +1451,7 @@ Layer-based is simple and common for small and medium apps. Feature-based (one p
 Every request body, response, query model and settings object in FastAPI is a Pydantic model. Pydantic v2 has a core written in Rust (`pydantic-core`), which makes it 5–50× faster than v1, and a renamed API. This Part covers what a FastAPI developer uses every day.
 
 <a id="s3-1"></a>
-### 3.1 🟢 `BaseModel`, `Field`, defaults, optional fields, constraints
+### 3.1 (Basic) `BaseModel`, `Field`, defaults, optional fields, constraints
 
 #### Concept
 A `BaseModel` subclass describes a shape of data with type hints. Creating an instance **parses and validates** the input: it converts types when it safely can (`"5"` → `5` in the default "lax" mode) and raises `ValidationError` with every problem when it can't. `Field()` adds defaults, constraints (`min_length`, `gt`, `pattern`…), aliases, descriptions and examples.
@@ -1495,15 +1495,15 @@ except ValidationError as exc:
     print(exc.error_count())                            # 2
     print(exc.errors()[0]["loc"], exc.errors()[0]["type"])
 ```
-> 🐍 **`datetime`** — the standard type for a date plus a time; `datetime.now(timezone.utc)` is the current time in UTC (time-zone-aware).
+> Python: **`datetime`** — the standard type for a date plus a time; `datetime.now(timezone.utc)` is the current time in UTC (time-zone-aware).
 >
-> 🐍 **`UUID` / `uuid4()`** — a 128-bit unique ID type and a function that makes a random one.
+> Python: **`UUID` / `uuid4()`** — a 128-bit unique ID type and a function that makes a random one.
 >
-> 🐍 **`lambda`** — a small anonymous function written in one expression.
+> Python: **`lambda`** — a small anonymous function written in one expression.
 >
-> 🐍 **`type(x).__name__`** — the name of `x`'s class as a string.
+> Python: **`type(x).__name__`** — the name of `x`'s class as a string.
 >
-> 🐍 **`except E as exc`** — catches exception `E` and binds the exception object to `exc`.
+> Python: **`except E as exc`** — catches exception `E` and binds the exception object to `exc`.
 
 #### Under the hood
 - When the class is defined, Pydantic's metaclass collects the annotations and builds a **core schema**, which `pydantic-core` (Rust) compiles into a validator and a serializer. The cost is paid once per class; validation itself is fast.
@@ -1556,7 +1556,7 @@ Input: `RequestValidationError` → 422 to the client. Output (`response_model` 
 ---
 
 <a id="s3-2"></a>
-### 3.2 🟡 Validators: `field_validator`, `model_validator`, `before` vs `after` mode
+### 3.2 (Intermediate) Validators: `field_validator`, `model_validator`, `before` vs `after` mode
 
 #### Concept
 When types and `Field` constraints aren't enough, add your own validation:
@@ -1619,19 +1619,19 @@ try:
 except ValidationError as e:
     print(e.errors()[0]["msg"])   # Value error, variables not used in content: ['name']
 ```
-> 🐍 **`@classmethod`** — makes a method receive the class (`cls`) instead of an instance; v2 field validators are class methods.
+> Python: **`@classmethod`** — makes a method receive the class (`cls`) instead of an instance; v2 field validators are class methods.
 >
-> 🐍 **`Self`** — a type hint meaning "an instance of this same class".
+> Python: **`Self`** — a type hint meaning "an instance of this same class".
 >
-> 🐍 **`any(gen)`** — `True` if at least one item is truthy.
+> Python: **`any(gen)`** — `True` if at least one item is truthy.
 >
-> 🐍 **generator expression / list comprehension** (`[x for x in xs if ...]`) — a compact way to build a sequence by looping and filtering.
+> Python: **generator expression / list comprehension** (`[x for x in xs if ...]`) — a compact way to build a sequence by looping and filtering.
 >
-> 🐍 **`isinstance(x, T)`** — `True` if `x` is an instance of type `T`.
+> Python: **`isinstance(x, T)`** — `True` if `x` is an instance of type `T`.
 >
-> 🐍 **`ValueError`** — the built-in exception for "right type, bad value"; Pydantic turns it into a validation error.
+> Python: **`ValueError`** — the built-in exception for "right type, bad value"; Pydantic turns it into a validation error.
 >
-> 🐍 **set literal** (`{"spam", "scam"}`) — an unordered collection of unique items with fast membership checks.
+> Python: **set literal** (`{"spam", "scam"}`) — an unordered collection of unique items with fast membership checks.
 
 #### Under the hood
 - Validators become functions inside the compiled core schema. `before` runs before the type check, `after` after it.
@@ -1687,7 +1687,7 @@ Validators are sync, run on the event loop, and should be pure. A DB call there 
 ---
 
 <a id="s3-3"></a>
-### 3.3 🟡 Nested models, lists, `Literal`, unions, discriminated unions
+### 3.3 (Intermediate) Nested models, lists, `Literal`, unions, discriminated unions
 
 #### Concept
 Models can contain other models, lists of models and dicts. When a field can be one of several shapes, use a **union**. When each shape has a tag field (`"type": "text"`), use a **discriminated union**: Pydantic reads the tag and validates against just that one model. That's faster, gives clearer errors and produces a clean OpenAPI `oneOf` with a `discriminator`.
@@ -1740,9 +1740,9 @@ async def create_conversation(payload: ConversationCreate) -> dict:
     kind = "image" if isinstance(content, ImageContent) else content.type
     return {"participants": len(payload.participants), "first_message_type": kind}
 ```
-> 🐍 **conditional expression** (`a if cond else b`) — chooses between two values in one expression.
+> Python: **conditional expression** (`a if cond else b`) — chooses between two values in one expression.
 >
-> 🐍 **`dict[str, str]`** — a dictionary with string keys and string values.
+> Python: **`dict[str, str]`** — a dictionary with string keys and string values.
 
 Request:
 ```json
@@ -1794,7 +1794,7 @@ A union of models that each have a `Literal` tag field, declared with `Field(dis
 ---
 
 <a id="s3-4"></a>
-### 3.4 🟡 Serialization: `model_dump`, `model_dump_json`, `exclude`, `by_alias`, `computed_field`, custom serializers
+### 3.4 (Intermediate) Serialization: `model_dump`, `model_dump_json`, `exclude`, `by_alias`, `computed_field`, custom serializers
 
 #### Concept
 Serialization turns a model into a dict or JSON.
@@ -1846,13 +1846,13 @@ print(m.model_dump())                       # keys: id, body, sender_name, sent_
 print(m.model_dump(by_alias=True, include={"sender_name"}))   # {'senderName': 'Ana'}
 print(m.model_dump_json(exclude={"cost"}))  # JSON string, sent_at as "...12:00:00+00:00"
 ```
-> 🐍 **`Decimal`** — an exact decimal number type, used for money instead of `float`.
+> Python: **`Decimal`** — an exact decimal number type, used for money instead of `float`.
 >
-> 🐍 **`@property`** — makes a method readable like an attribute (`m.preview`, no parentheses).
+> Python: **`@property`** — makes a method readable like an attribute (`m.preview`, no parentheses).
 >
-> 🐍 **slicing** (`s[:20]`) — takes part of a sequence, here the first 20 characters.
+> Python: **slicing** (`s[:20]`) — takes part of a sequence, here the first 20 characters.
 >
-> 🐍 **format spec** (`f"{v:.2f}"`) — formats a number with exactly 2 decimals.
+> Python: **format spec** (`f"{v:.2f}"`) — formats a number with exactly 2 decimals.
 
 #### Under the hood
 - `pydantic-core` builds a serializer next to the validator. `model_dump_json()` writes JSON directly in Rust, without building a Python dict first.
@@ -1900,7 +1900,7 @@ A decorator (with `@property`) that adds a value calculated from other fields to
 ---
 
 <a id="s3-5"></a>
-### 3.5 🟡 `model_config`: `from_attributes`, `extra="forbid"`, `str_strip_whitespace`, aliases (camelCase ↔ snake_case)
+### 3.5 (Intermediate) `model_config`: `from_attributes`, `extra="forbid"`, `str_strip_whitespace`, aliases (camelCase ↔ snake_case)
 
 #### Concept
 `model_config = ConfigDict(...)` sets model-wide behaviour. The options you'll use most in FastAPI:
@@ -1958,9 +1958,9 @@ async def create(payload: MessageCreate) -> FakeOrmMessage:
     # input {"conversationId": 7, "body": "  hi  "} → payload.body == "hi"
     return FakeOrmMessage(payload.body)      # from_attributes lets FastAPI read attributes
 ```
-> 🐍 **`__init__`** — the method that runs when a new instance is created, to set up its attributes.
+> Python: **`__init__`** — the method that runs when a new instance is created, to set up its attributes.
 >
-> 🐍 **tuple unpacking** (`a, b = 1, 2`) — assigns several values in one statement.
+> Python: **tuple unpacking** (`a, b = 1, 2`) — assigns several values in one statement.
 
 #### Under the hood
 - FastAPI serialises responses with `by_alias=True` by default (`response_model_by_alias=True`), so camelCase aliases appear in JSON and in the docs.
@@ -2008,7 +2008,7 @@ In a `model_config = ConfigDict(...)` class attribute, not an inner `class Confi
 ---
 
 <a id="s3-6"></a>
-### 3.6 🔴 Generic response models (`Page[T]`, `ApiResponse[T]`)
+### 3.6 (Advanced) Generic response models (`Page[T]`, `ApiResponse[T]`)
 
 #### Concept
 Many endpoints return the same wrapper around different content: a page of messages, a page of users, an envelope `{data, meta}`. A **generic model** defines the wrapper once. `Page[MessageOut]` and `Page[UserOut]` are then two concrete models with correct validation and separate OpenAPI schemas (`Page_MessageOut_`).
@@ -2058,11 +2058,11 @@ async def list_messages(limit: int = 20, offset: int = 0) -> Page[MessageOut]:
 async def get_user(user_id: int) -> ApiResponse[UserOut]:
     return ApiResponse(data=UserOut(id=user_id, display_name="Ana"), meta={"v": "1"})
 ```
-> 🐍 **`TypeVar("T")`** — declares a placeholder type that a generic class or function is written in terms of.
+> Python: **`TypeVar("T")`** — declares a placeholder type that a generic class or function is written in terms of.
 >
-> 🐍 **`Generic[T]`** — base class that makes a class generic, so it can be written `Page[MessageOut]`.
+> Python: **`Generic[T]`** — base class that makes a class generic, so it can be written `Page[MessageOut]`.
 >
-> 🐍 **`range(a, b)`** — the integers from `a` up to (not including) `b`.
+> Python: **`range(a, b)`** — the integers from `a` up to (not including) `b`.
 
 On Python 3.12+ you can write `class Page[T](BaseModel):` instead of `TypeVar` + `Generic`.
 
@@ -2104,7 +2104,7 @@ As a separate component per parameterisation, e.g. `Page_MessageOut_`, with `ite
 ---
 
 <a id="s3-7"></a>
-### 3.7 🟢 `pydantic-settings` for app configuration and env variables
+### 3.7 (Basic) `pydantic-settings` for app configuration and env variables
 
 #### Concept
 `pydantic-settings` (a separate package: `pip install pydantic-settings`) gives you `BaseSettings`, a model that fills its fields from **environment variables** and `.env` files, with full type validation. If a required setting is missing or wrong, the app fails **at startup**, not hours later in production. In FastAPI you usually expose it through a cached `get_settings()` dependency so tests can override it.
@@ -2150,9 +2150,9 @@ async def show_config(settings: SettingsDep) -> dict:
     return {"env": settings.environment, "redis_ttl": settings.redis.ttl_seconds,
             "secret_set": bool(settings.jwt_secret.get_secret_value())}
 ```
-> 🐍 **`@lru_cache`** (`functools`) — remembers a function's results by arguments; with no arguments, the function runs once and the result is reused.
+> Python: **`@lru_cache`** (`functools`) — remembers a function's results by arguments; with no arguments, the function runs once and the result is reused.
 >
-> 🐍 **`bool(x)`** — converts a value to `True`/`False` (empty strings, 0 and `None` are `False`).
+> Python: **`bool(x)`** — converts a value to `True`/`False` (empty strings, 0 and `None` are `False`).
 
 Run with `MSG_JWT_SECRET=change-me fastapi dev main.py`. Without it, `get_settings()` raises a `ValidationError` naming the missing field.
 
@@ -2204,7 +2204,7 @@ It hides the value in `repr`, `str` and logs, and serialises as `'**********'`. 
 ---
 
 <a id="s3-8"></a>
-### 3.8 🟡 Pydantic v1 → v2 differences (an interview favourite)
+### 3.8 (Intermediate) Pydantic v1 → v2 differences (an interview favourite)
 
 #### Concept
 FastAPI 0.100+ supports v2. Support for Pydantic v1 models is deprecated in recent FastAPI releases and is being removed, so write new code for v2 only. Interviewers ask about the differences because many codebases have migrated.
@@ -2258,7 +2258,7 @@ print(u.model_copy(update={"name": "Bo"}).name)        # Bo
 print(UserIds.model_validate([1, "2"]).root)           # [1, 2]
 print(TypeAdapter(list[User]).validate_python([{"id": 2}]))  # validate non-model types
 ```
-> 🐍 **`str.strip()`** — returns the string without spaces at the start and end.
+> Python: **`str.strip()`** — returns the string without spaces at the start and end.
 
 #### Under the hood
 Pydantic v2 ships a `pydantic.v1` module with the old API, for gradual migration. The `bump-pydantic` tool rewrites most v1 code automatically.
@@ -2324,7 +2324,7 @@ Through `from pydantic.v1 import BaseModel`, for gradual migration. Recent FastA
 What leaves your API matters as much as what comes in. This Part covers how FastAPI filters, validates and serialises what you return, and how to take full control when you need to.
 
 <a id="s4-1"></a>
-### 4.1 🟢 `response_model`: filtering output, separate In / Out / DB schemas, `response_model_exclude_unset`
+### 4.1 (Basic) `response_model`: filtering output, separate In / Out / DB schemas, `response_model_exclude_unset`
 
 #### Concept
 `response_model` tells FastAPI the shape of the response. FastAPI then:
@@ -2441,7 +2441,7 @@ FastAPI raises `ResponseValidationError` and returns a 500. Clients never receiv
 ---
 
 <a id="s4-2"></a>
-### 4.2 🟡 Return types as response models; `response_model=None`
+### 4.2 (Intermediate) Return types as response models; `response_model=None`
 
 #### Concept
 Since FastAPI 0.89, the **return type annotation** works as the response model: `-> UserOut` gives you validation, filtering and docs, plus editor and type-checker support.
@@ -2529,7 +2529,7 @@ FastAPI skips response-model logic and sends the response object as is.
 ---
 
 <a id="s4-3"></a>
-### 4.3 🟡 Response classes
+### 4.3 (Intermediate) Response classes
 
 #### Concept
 Most response classes come from Starlette; FastAPI adds `EventSourceResponse` (and the now-deprecated `ORJSONResponse`/`UJSONResponse`). They're all in `fastapi.responses`.
@@ -2604,11 +2604,11 @@ async def ping() -> str:
 async def old() -> RedirectResponse:
     return RedirectResponse("/conversations", status_code=301)
 ```
-> 🐍 **async generator** (`async def` with `yield`) — produces values one at a time and can `await` between them; consumed with `async for`.
+> Python: **async generator** (`async def` with `yield`) — produces values one at a time and can `await` between them; consumed with `async for`.
 >
-> 🐍 **`AsyncIterator[str]`** (`collections.abc`) — the type of something you loop over with `async for` that gives `str` values.
+> Python: **`AsyncIterator[str]`** (`collections.abc`) — the type of something you loop over with `async for` that gives `str` values.
 >
-> 🐍 **`for` loop** — repeats the block once for each item of an iterable.
+> Python: **`for` loop** — repeats the block once for each item of an iterable.
 
 #### Under the hood
 - When you return data (not a `Response`), FastAPI serialises it with `jsonable_encoder`/the response model and passes the result to the route's `response_class`.
@@ -2663,7 +2663,7 @@ Make the path operation an async generator typed `-> AsyncIterator[ItemOut]` and
 ---
 
 <a id="s4-4"></a>
-### 4.4 🟡 Custom status codes, headers, the `Response` parameter, `responses=`
+### 4.4 (Intermediate) Custom status codes, headers, the `Response` parameter, `responses=`
 
 #### Concept
 - **Status code depends on the request** (e.g. 200 if it exists, 201 if created): take `response: Response` and set `response.status_code`.
@@ -2708,9 +2708,9 @@ async def upsert_conversation(key: str, title: str, response: Response) -> Conve
     response.headers["ETag"] = f'"{hash(DB[key].title)}"'
     return DB[key]
 ```
-> 🐍 **`dict.items()`** — gives `(key, value)` pairs for looping over a dict.
+> Python: **`dict.items()`** — gives `(key, value)` pairs for looping over a dict.
 >
-> 🐍 **`hash(x)`** — an integer hash of a value (used here just to make a demo ETag).
+> Python: **`hash(x)`** — an integer hash of a value (used here just to make a demo ETag).
 
 #### Under the hood
 FastAPI builds a temporary `Response`, passes it to your function, then builds the real response from your return value and copies the temporary one's `status_code` (if set), headers and cookies onto it. `responses=` only changes the OpenAPI document; it has no effect at runtime.
@@ -2749,7 +2749,7 @@ Take `response: Response`, set `response.headers["X"] = "..."` and return your d
 ---
 
 <a id="s4-5"></a>
-### 4.5 🟡 `jsonable_encoder` and when you need it
+### 4.5 (Intermediate) `jsonable_encoder` and when you need it
 
 #### Concept
 `jsonable_encoder(obj)` turns anything FastAPI understands (Pydantic models, dataclasses, `datetime`, `UUID`, `Decimal`, `Enum`, sets, nested combinations) into **JSON-compatible Python** (dicts, lists, str, int, float, bool, None). It returns Python objects, **not a JSON string**.
@@ -2791,9 +2791,9 @@ async def store_event() -> JSONResponse:
     # JSONResponse(content=event) would fail: json.dumps can't encode a model or UUID
     return JSONResponse(status_code=202, content=payload)
 ```
-> 🐍 **`set[str]`** — a set of strings; JSON has no sets, so it's encoded as a list.
+> Python: **`set[str]`** — a set of strings; JSON has no sets, so it's encoded as a list.
 >
-> 🐍 **`str(x)`** — converts a value to its string form.
+> Python: **`str(x)`** — converts a value to its string form.
 
 #### Under the hood
 For Pydantic models it calls `model_dump(mode="json")` (with your include/exclude/by_alias options); for dataclasses `dataclasses.asdict`; then it walks dicts and lists recursively and uses a table of encoders (`datetime` → `isoformat()`, `UUID` → `str`, `Decimal` → int or float, `Enum` → `.value`, …). FastAPI uses it internally when there's no response model.
@@ -2848,7 +2848,7 @@ Same result for a Pydantic model. `model_dump` is direct and faster; `jsonable_e
 Dependency injection (DI) is FastAPI's most important feature. Auth, DB sessions, settings, pagination, permissions, rate limits and test doubles all use it. Interviewers spend the most time here.
 
 <a id="s5-1"></a>
-### 5.1 🟢 `Depends` basics, and why DI matters in FastAPI
+### 5.1 (Basic) `Depends` basics, and why DI matters in FastAPI
 
 #### Concept
 A **dependency** is any callable (function, class, or object with `__call__`) whose parameters FastAPI can resolve the same way it resolves an endpoint's: path, query, header, body, other dependencies. You declare it with `Depends(callable)`; FastAPI calls it for each request and passes the result into your endpoint.
@@ -2940,7 +2940,7 @@ Yes. If it declares a Pydantic model param, FastAPI reads the body for it (the b
 ---
 
 <a id="s5-2"></a>
-### 5.2 🟡 Sub-dependencies and the dependency graph
+### 5.2 (Intermediate) Sub-dependencies and the dependency graph
 
 #### Concept
 Dependencies can depend on other dependencies, to any depth. FastAPI resolves them in the right order and gives each result to the ones that need it. In our API, getting the conversation a user may post to looks like this:
@@ -3001,11 +3001,11 @@ async def send(conv: Annotated[dict, Depends(get_conversation_for_member)],
                user: Annotated[dict, Depends(get_current_user)], body: str) -> dict:
     return {"conversation": conv["id"], "from": user["name"], "body": body}
 ```
-> 🐍 **`str.partition(sep)`** — splits a string at the first `sep` into `(before, sep, after)`.
+> Python: **`str.partition(sep)`** — splits a string at the first `sep` into `(before, sep, after)`.
 >
-> 🐍 **`_`** — a conventional variable name for a value you don't need.
+> Python: **`_`** — a conventional variable name for a value you don't need.
 >
-> 🐍 **`dict.get(key)`** — returns the value or `None` if the key is missing (no `KeyError`).
+> Python: **`dict.get(key)`** — returns the value or `None` if the key is missing (no `KeyError`).
 
 #### Under the hood
 - The `Dependant` tree is solved **depth-first, in declaration order**: `get_token` → `get_current_user` → `get_conversation_for_member`, then `get_current_user` again (cache hit), then `body`.
@@ -3045,7 +3045,7 @@ Resolution stops, the endpoint doesn't run, the exception goes to the exception 
 ---
 
 <a id="s5-3"></a>
-### 5.3 🟡 Per-request caching of dependencies, `use_cache=False`
+### 5.3 (Intermediate) Per-request caching of dependencies, `use_cache=False`
 
 #### Concept
 In **one request**, FastAPI calls each dependency **once** and reuses the result everywhere it's needed. The cache key is the callable plus its security scopes. It's **per request**: the next request starts with an empty cache. `Depends(dep, use_cache=False)` forces a fresh call at that spot.
@@ -3091,9 +3091,9 @@ async def me(
             "same_trace": trace_a == trace_b, "total_lookups": CALLS["count"]}
 # First request: total_lookups == 1, same_trace == False
 ```
-> 🐍 **`+=`** — adds to a variable in place (`x += 1` means `x = x + 1`).
+> Python: **`+=`** — adds to a variable in place (`x += 1` means `x = x + 1`).
 >
-> 🐍 **`uuid4().hex`** — the UUID as a 32-character hex string with no dashes.
+> Python: **`uuid4().hex`** — the UUID as a 32-character hex string with no dashes.
 
 #### Under the hood
 `solve_dependencies` keeps a `dependency_cache: dict[(callable, tuple(scopes)), value]` for the request. Before calling a dependency it checks the key; `use_cache=False` skips the check (but the result is still stored). Because the key includes the callable's **identity**, two different closures from the same factory (`require_role("admin")` vs `require_role("mod")`) are cached separately.
@@ -3131,7 +3131,7 @@ Only if they're the same object. Each call to the factory makes a new callable w
 ---
 
 <a id="s5-4"></a>
-### 5.4 🔴 `yield` dependencies: setup/teardown, exception handling, execution order
+### 5.4 (Advanced) `yield` dependencies: setup/teardown, exception handling, execution order
 
 #### Concept
 A dependency with `yield` works like a context manager around the request:
@@ -3187,11 +3187,11 @@ async def send(body: str, audit: Annotated[list[str], Depends(get_audit)]) -> di
     return {"ok": True}
 # Success prints: db: open, audit: start, audit: flush [...], commit, close
 ```
-> 🐍 **`finally`** — a block that always runs after `try`, whether or not an exception happened.
+> Python: **`finally`** — a block that always runs after `try`, whether or not an exception happened.
 >
-> 🐍 **bare `raise`** — inside `except`, re-raises the exception currently being handled.
+> Python: **bare `raise`** — inside `except`, re-raises the exception currently being handled.
 >
-> 🐍 **`Exception`** — the base class of almost all built-in and user exceptions; `except Exception` catches them all.
+> Python: **`Exception`** — the base class of almost all built-in and user exceptions; `except Exception` catches them all.
 
 In the error case `get_audit`'s "flush" line doesn't run, because the exception is raised at its `yield` and it has no `try`.
 
@@ -3257,7 +3257,7 @@ Preferably explicitly in the endpoint/service (or with `Depends(..., scope="func
 ---
 
 <a id="s5-5"></a>
-### 5.5 🟡 Class-based and callable dependencies (`__call__`), parameterised dependencies
+### 5.5 (Intermediate) Class-based and callable dependencies (`__call__`), parameterised dependencies
 
 #### Concept
 Any callable works as a dependency:
@@ -3322,15 +3322,15 @@ async def broadcast(body: Annotated[str, Depends(max_body_length(280))],
                     role: Annotated[str, Depends(RequireRole("admin"))]) -> dict:
     return {"body": body, "by": role}
 ```
-> 🐍 **`@dataclass`** — generates `__init__`, `__repr__` and `__eq__` for a class from its annotated fields.
+> Python: **`@dataclass`** — generates `__init__`, `__repr__` and `__eq__` for a class from its annotated fields.
 >
-> 🐍 **`__call__`** — the method that runs when you call an instance like a function: `obj(...)`.
+> Python: **`__call__`** — the method that runs when you call an instance like a function: `obj(...)`.
 >
-> 🐍 **`*roles`** — collects any number of positional arguments into a tuple.
+> Python: **`*roles`** — collects any number of positional arguments into a tuple.
 >
-> 🐍 **closure** — an inner function that remembers variables from the function that created it (`limit` here).
+> Python: **closure** — an inner function that remembers variables from the function that created it (`limit` here).
 >
-> 🐍 **`sorted(x)`** — returns a new sorted list of the items.
+> Python: **`sorted(x)`** — returns a new sorted list of the items.
 
 #### Under the hood
 - For a class, FastAPI inspects `__init__` (dataclasses generate one). For an instance, `inspect.signature(obj)` returns the `__call__` signature minus `self`, which is why only `x_role` becomes a request param.
@@ -3370,7 +3370,7 @@ The instance is shared by all requests at the same time and isn't shared across 
 ---
 
 <a id="s5-6"></a>
-### 5.6 🟡 Path-operation, router-level and app-level dependencies
+### 5.6 (Intermediate) Path-operation, router-level and app-level dependencies
 
 #### Concept
 When you need a dependency's **side effect** (check auth, enforce a rate limit, verify a signature) but not its **value**, attach it with `dependencies=[...]` instead of a parameter:
@@ -3461,7 +3461,7 @@ No. Same callable, same request → cached, runs once.
 ---
 
 <a id="s5-7"></a>
-### 5.7 🔴 `Security()` vs `Depends()`, scopes
+### 5.7 (Advanced) `Security()` vs `Depends()`, scopes
 
 #### Concept
 `Security(dep, scopes=[...])` is `Depends` plus **OAuth2 scopes**. Two things change:
@@ -3554,7 +3554,7 @@ No. FastAPI only passes them along and documents them. Your dependency must chec
 ---
 
 <a id="s5-8"></a>
-### 5.8 🟡 Overriding dependencies (`app.dependency_overrides`) for tests and environments
+### 5.8 (Intermediate) Overriding dependencies (`app.dependency_overrides`) for tests and environments
 
 #### Concept
 `app.dependency_overrides` is a dict `{original_callable: replacement_callable}`. When FastAPI resolves a dependency, it checks this dict first. The replacement's own signature is used, so it can have different (or no) params. Use it for:
@@ -3605,9 +3605,9 @@ def test_send_sms() -> None:
     finally:
         app.dependency_overrides.clear()
 ```
-> 🐍 **`RuntimeError`** — a general built-in exception for errors that don't fit another category.
+> Python: **`RuntimeError`** — a general built-in exception for errors that don't fit another category.
 >
-> 🐍 **method overriding** — a subclass defines a method with the same name to replace the parent's behaviour.
+> Python: **method overriding** — a subclass defines a method with the same name to replace the parent's behaviour.
 
 #### Under the hood
 In `solve_dependencies`, for each sub-dependant FastAPI checks `dependency_overrides_provider.dependency_overrides.get(original)`. If found, it builds a new `Dependant` from the **override's** signature and resolves that. Lookup is by the original callable's identity, so you must override the exact object used in `Depends(...)`.
@@ -3647,7 +3647,7 @@ Yes, e.g. replacing real auth or external clients with fakes in a local dev setu
 ---
 
 <a id="s5-9"></a>
-### 5.9 🟡 Common DI patterns: `get_db`, `get_current_user`, `require_role("admin")`, pagination, settings
+### 5.9 (Intermediate) Common DI patterns: `get_db`, `get_current_user`, `require_role("admin")`, pagination, settings
 
 #### Concept
 These five patterns cover most real apps. Here they are in one `deps.py`, ready to use (the full DB and JWT versions are in Parts 7 and 8).
@@ -3711,11 +3711,11 @@ class PageParams:                                                # 5. pagination
     offset: Annotated[int, Query(ge=0)] = 0
 Pagination = Annotated[PageParams, Depends()]
 ```
-> 🐍 **`Callable[..., R]`** — the type of any callable that returns `R`, whatever its arguments.
+> Python: **`Callable[..., R]`** — the type of any callable that returns `R`, whatever its arguments.
 >
-> 🐍 **`Coroutine[Any, Any, R]`** — the type of the object an `async def` function returns when called; awaiting it gives `R`.
+> Python: **`Coroutine[Any, Any, R]`** — the type of the object an `async def` function returns when called; awaiting it gives `R`.
 >
-> 🐍 **`Any`** — a type hint meaning "any type; don't check".
+> Python: **`Any`** — a type hint meaning "any type; don't check".
 
 ```python
 # main.py — uses the aliases from app/api/deps.py
@@ -3796,7 +3796,7 @@ Dependencies get request-scoped inputs ready (session, user, params, permissions
 A good API fails in a predictable way: the right status code, the same JSON shape every time, and no stack traces leaked. This Part builds the error handling the capstone uses.
 
 <a id="s6-1"></a>
-### 6.1 🟢 `HTTPException`, custom headers on errors
+### 6.1 (Basic) `HTTPException`, custom headers on errors
 
 #### Concept
 `raise HTTPException(status_code, detail, headers)` stops the request and returns an error response: `{"detail": ...}` with that status. You **raise** it, not return it, so it works from deep inside dependencies and helper functions too. `detail` can be any JSON-serialisable value (a string, dict or list). `headers` adds response headers, e.g. `WWW-Authenticate` for 401 or `Retry-After` for 429.
@@ -3876,7 +3876,7 @@ Yes, any JSON-serialisable value: it's put under the `"detail"` key.
 ---
 
 <a id="s6-2"></a>
-### 6.2 🟡 Custom exception classes + `@app.exception_handler`
+### 6.2 (Intermediate) Custom exception classes + `@app.exception_handler`
 
 #### Concept
 Define your own exception classes for situations in your domain and register a handler that turns each into a response. Endpoints and services just `raise ConversationNotFound(id)`. The HTTP mapping lives in one place.
@@ -3926,7 +3926,7 @@ async def send(cid: int, body: str) -> dict:
         raise MessageTooLong(len(body), 10)
     return {"ok": True}
 ```
-> 🐍 **`super().__init__(...)`** — calls the parent class's `__init__`, here so the exception keeps its message.
+> Python: **`super().__init__(...)`** — calls the parent class's `__init__`, here so the exception keeps its message.
 
 #### Under the hood
 - FastAPI passes handlers to Starlette's `ExceptionMiddleware` (for most exceptions) or `ServerErrorMiddleware` (for a handler on `Exception` or 500). `ExceptionMiddleware` checks the exception's class hierarchy (`type(exc).__mro__`) against registered handlers.
@@ -3969,7 +3969,7 @@ Services stay free of HTTP, raise points read naturally, the mapping to status c
 ---
 
 <a id="s6-3"></a>
-### 6.3 🟡 Overriding `RequestValidationError` and returning a consistent error format
+### 6.3 (Intermediate) Overriding `RequestValidationError` and returning a consistent error format
 
 #### Concept
 FastAPI's default 422 body looks like this:
@@ -4027,9 +4027,9 @@ async def create_user(user: UserCreate) -> dict:
 # POST /users {"email": "x"} → 422 {"error": {"code": "validation_error", ..., "details":
 #   [{"field": "body.email", ...}, {"field": "body.password", "type": "missing", ...}]}}
 ```
-> 🐍 **`str.join(iterable)`** — joins strings with the separator in between (`".".join(["body","email"])` → `"body.email"`).
+> Python: **`str.join(iterable)`** — joins strings with the separator in between (`".".join(["body","email"])` → `"body.email"`).
 >
-> 🐍 **`x or default`** — returns `x` if it's truthy, otherwise `default`.
+> Python: **`x or default`** — returns `x` if it's truthy, otherwise `default`.
 
 (Starlette 0.48 renamed `status.HTTP_422_UNPROCESSABLE_ENTITY` to `HTTP_422_UNPROCESSABLE_CONTENT`, following RFC 9110; the old name still works but warns. These examples use the plain number `422` so they run on any version.)
 
@@ -4081,7 +4081,7 @@ In your handler, log, then `return await request_validation_exception_handler(re
 ---
 
 <a id="s6-4"></a>
-### 6.4 🟡 Starlette vs FastAPI `HTTPException`
+### 6.4 (Intermediate) Starlette vs FastAPI `HTTPException`
 
 #### Concept
 | | `starlette.exceptions.HTTPException` | `fastapi.HTTPException` |
@@ -4151,7 +4151,7 @@ Starlette's router, using Starlette's `HTTPException`.
 ---
 
 <a id="s6-5"></a>
-### 6.5 🔴 Turning domain errors into HTTP errors cleanly
+### 6.5 (Advanced) Turning domain errors into HTTP errors cleanly
 
 #### Concept
 Put this together into one clean design:
@@ -4205,11 +4205,11 @@ def register_exception_handlers(app: FastAPI) -> None:
         return JSONResponse(status_code=500, content={"error": {
             "code": "internal_error", "message": "Something went wrong", "details": {}}})
 ```
-> 🐍 **`logging`** — the standard library for log messages; `getLogger(name)` returns a named logger and `log.exception()` logs an error together with its traceback.
+> Python: **`logging`** — the standard library for log messages; `getLogger(name)` returns a named logger and `log.exception()` logs an error together with its traceback.
 >
-> 🐍 **`ClassVar[int]`** — marks an attribute as belonging to the class, not to each instance.
+> Python: **`ClassVar[int]`** — marks an attribute as belonging to the class, not to each instance.
 >
-> 🐍 **`**extra`** — collects any extra keyword arguments into a dict.
+> Python: **`**extra`** — collects any extra keyword arguments into a dict.
 
 ```python
 # app/services/conversations.py + main.py
@@ -4237,7 +4237,7 @@ register_exception_handlers(app)
 async def rename(cid: int, title: str) -> dict:
     return await rename_conversation(cid, title)    # 404 / 409 handled centrally
 ```
-> 🐍 **`dict.values()`** — a view of the dict's values, used here for a membership check.
+> Python: **`dict.values()`** — a view of the dict's values, used here for a membership check.
 
 #### Under the hood
 Handlers are matched along the MRO, so the single `DomainError` handler covers every subclass. A subclass handler (e.g. one special case for `RateLimited` that adds `Retry-After`) would take priority.
@@ -4299,7 +4299,7 @@ FastAPI has no built-in database layer. This Part shows the standard way to use 
 `pip install "sqlalchemy[asyncio]" aiosqlite` (and `asyncpg` for Postgres).
 
 <a id="s7-1"></a>
-### 7.1 🟡 SQLAlchemy 2.0 async with FastAPI: engine, `async_sessionmaker`, session-per-request
+### 7.1 (Intermediate) SQLAlchemy 2.0 async with FastAPI: engine, `async_sessionmaker`, session-per-request
 
 #### Concept
 | Object | Lifetime | Role |
@@ -4356,9 +4356,9 @@ async def get_db() -> AsyncIterator[AsyncSession]:
     async with SessionLocal() as session:                # closes (returns conn) at the end
         yield session
 ```
-> 🐍 **`async with`** — enters an async context manager: runs its async setup, then always runs its async cleanup when the block ends.
+> Python: **`async with`** — enters an async context manager: runs its async setup, then always runs its async cleanup when the block ends.
 >
-> 🐍 **`__tablename__`** — a class attribute SQLAlchemy reads to name the table (dunder = "double underscore" name).
+> Python: **`__tablename__`** — a class attribute SQLAlchemy reads to name the table (dunder = "double underscore" name).
 
 ```python
 # main.py
@@ -4389,7 +4389,7 @@ async def list_users(db: DbSession) -> list[dict]:
     result = await db.execute(select(User).order_by(User.id).limit(50))
     return [{"id": u.id, "email": u.email} for u in result.scalars()]
 ```
-> 🐍 **`@asynccontextmanager`** (`contextlib`) — turns an async generator with one `yield` into an async context manager: code before `yield` is setup, code after is cleanup.
+> Python: **`@asynccontextmanager`** (`contextlib`) — turns an async generator with one `yield` into an async context manager: code before `yield` is setup, code after is cleanup.
 
 #### Under the hood
 - `create_async_engine` wraps a sync engine and runs SQLAlchemy's sync core inside **greenlets**, so I/O done by the async driver (`asyncpg`, `aiosqlite`) can be awaited. That's why implicit lazy loading (an attribute access that would do I/O without `await`) raises `MissingGreenlet`.
@@ -4442,7 +4442,7 @@ Per process: `pool_size + max_overflow` (default 5 + 10). Total: that times the 
 ---
 
 <a id="s7-2"></a>
-### 7.2 🟢 ORM model ↔ Pydantic schema conversion (`from_attributes`)
+### 7.2 (Basic) ORM model ↔ Pydantic schema conversion (`from_attributes`)
 
 #### Concept
 Keep **ORM models** (tables) and **Pydantic schemas** (API contract) separate. Converting goes both ways:
@@ -4551,7 +4551,7 @@ To load values the database generated (server defaults, triggers) that the objec
 ---
 
 <a id="s7-3"></a>
-### 7.3 🟡 CRUD endpoints done properly
+### 7.3 (Intermediate) CRUD endpoints done properly
 
 #### Concept
 A clean CRUD router: Create → 201 + Out schema; Read → 404 if missing; **Update with PATCH** → apply only the fields the client sent (`model_dump(exclude_unset=True)`); Delete → 204. Check ownership for writes.
@@ -4622,7 +4622,7 @@ async def delete(msg: MessageDep, db: DbSession) -> None:
 app = FastAPI()
 app.include_router(router)
 ```
-> 🐍 **`setattr(obj, name, value)`** — sets an attribute by its name given as a string.
+> Python: **`setattr(obj, name, value)`** — sets an attribute by its name given as a string.
 
 (Run `create_all` from 7.1's lifespan first, or add it to this app.)
 
@@ -4676,7 +4676,7 @@ Both receive the same per-request cached `AsyncSession`, so the object loaded in
 ---
 
 <a id="s7-4"></a>
-### 7.4 🔴 Transactions and rollbacks inside dependencies
+### 7.4 (Advanced) Transactions and rollbacks inside dependencies
 
 #### Concept
 Two standard approaches:
@@ -4726,7 +4726,7 @@ async def onboard(user_id: int, db: TxSession) -> dict:
     await db.flush()                                      # send SQL now, errors raise here
     return {"welcomed": user.id}                          # commit when the endpoint returns
 ```
-> 🐍 **nested `async with`** — context managers can be stacked; inner ones exit first.
+> Python: **nested `async with`** — context managers can be stacked; inner ones exit first.
 
 #### Under the hood
 - `session.begin()` starts a transaction; on leaving without error it commits, on an exception it rolls back and re-raises.
@@ -4775,7 +4775,7 @@ Catch `IntegrityError` (ideally around a `flush()` in a savepoint), roll back th
 ---
 
 <a id="s7-5"></a>
-### 7.5 🔴 Avoiding blocking DB calls in async endpoints; sync driver with `def` endpoints
+### 7.5 (Advanced) Avoiding blocking DB calls in async endpoints; sync driver with `def` endpoints
 
 #### Concept
 Rule from 1.2, applied to databases:
@@ -4828,11 +4828,11 @@ def list_templates(db: DbSession) -> list[str]:    # def → blocking query is f
 
 # ❌ async def list_templates(db: DbSession): db.scalars(...)  ← blocks the event loop
 ```
-> 🐍 **`with`** — enters a (sync) context manager, running its cleanup automatically when the block ends.
+> Python: **`with`** — enters a (sync) context manager, running its cleanup automatically when the block ends.
 >
-> 🐍 **`Iterator[T]`** — the type of a sync generator or anything you can loop over once.
+> Python: **`Iterator[T]`** — the type of a sync generator or anything you can loop over once.
 >
-> 🐍 **`list(iterable)`** — builds a list from any iterable.
+> Python: **`list(iterable)`** — builds a list from any iterable.
 
 #### Under the hood
 - A sync `yield` dependency is wrapped with `contextmanager` and both its setup and teardown run through `run_in_threadpool`. The session's work happens in worker threads.
@@ -4879,7 +4879,7 @@ A request's dependency setup, endpoint and teardown can run on different thread-
 ---
 
 <a id="s7-6"></a>
-### 7.6 🟡 Pagination & filtering dependencies
+### 7.6 (Intermediate) Pagination & filtering dependencies
 
 #### Concept
 Put pagination and filtering in dependencies so every list endpoint behaves the same:
@@ -4991,7 +4991,7 @@ Build queries with SQLAlchemy expressions (`where(Model.col == value)`), which u
 ---
 
 <a id="s7-7"></a>
-### 7.7 🟡 SQLModel: what it is, pros and cons versus SQLAlchemy + Pydantic
+### 7.7 (Intermediate) SQLModel: what it is, pros and cons versus SQLAlchemy + Pydantic
 
 #### Concept
 **SQLModel** (by FastAPI's author) is a library where **one class** is both a SQLAlchemy table and a Pydantic model. `class User(SQLModel, table=True)` is a table; `class UserCreate(SQLModel)` (no `table=True`) is a plain schema. It's built on SQLAlchemy and Pydantic v2.
@@ -5097,7 +5097,7 @@ The same way as plain SQLAlchemy: separate non-table `Create`/`Out` models and u
 ---
 
 <a id="s7-8"></a>
-### 7.8 🟡 Alembic with a FastAPI project (setup and workflow only)
+### 7.8 (Intermediate) Alembic with a FastAPI project (setup and workflow only)
 
 #### Concept
 **Alembic** is SQLAlchemy's migration tool: it versions your schema changes as Python scripts. In production, **never** use `create_all` (it can't change existing tables). Run `alembic upgrade head` as a deploy step, before the new app version starts.
@@ -5190,10 +5190,10 @@ FastAPI doesn't come with a user system. It gives you **security-scheme classes*
 `pip install pyjwt "pwdlib[argon2]"` (the official FastAPI tutorial uses these; older code uses `python-jose` and `passlib`).
 
 <a id="s8-1"></a>
-### 8.1 🟡 `fastapi.security` utilities
+### 8.1 (Intermediate) `fastapi.security` utilities
 
 #### Concept
-Each class is a **callable dependency** that pulls credentials from the request and adds a security scheme to OpenAPI (the 🔒 Authorize button in Swagger). None of them **verify** anything; checking is your job.
+Each class is a **callable dependency** that pulls credentials from the request and adds a security scheme to OpenAPI (the Authorize button in Swagger). None of them **verify** anything; checking is your job.
 
 | Class | Reads | Returns | Typical use |
 |---|---|---|---|
@@ -5244,7 +5244,7 @@ async def internal(key: Annotated[str, Depends(api_key_header)]) -> dict:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid API key")
     return {"accepted": True}
 ```
-> 🐍 **`secrets.compare_digest(a, b)`** — compares two strings in constant time, so attackers can't guess a secret from timing differences.
+> Python: **`secrets.compare_digest(a, b)`** — compares two strings in constant time, so attackers can't guess a secret from timing differences.
 
 #### Under the hood
 - The classes subclass `SecurityBase` and have a `model` (an OpenAPI security-scheme object). When FastAPI sees one in a route's dependency tree, it adds it to `components.securitySchemes` and to the route's `security` requirements.
@@ -5292,7 +5292,7 @@ For machine-to-machine calls (internal services, partners, webhooks) where there
 ---
 
 <a id="s8-2"></a>
-### 8.2 🔴 Password hashing and a JWT login flow (access + refresh tokens)
+### 8.2 (Advanced) Password hashing and a JWT login flow (access + refresh tokens)
 
 #### Concept
 - **Passwords:** store only a slow, salted hash (Argon2id via `pwdlib`, or bcrypt). Never the plain password, never a fast hash like SHA-256.
@@ -5360,9 +5360,9 @@ def decode_token(token: str, expected: Literal["access", "refresh"]) -> dict[str
         raise jwt.InvalidTokenError("wrong token type")
     return payload
 ```
-> 🐍 **`timedelta`** — a length of time (`timedelta(minutes=15)`) that you can add to a `datetime`.
+> Python: **`timedelta`** — a length of time (`timedelta(minutes=15)`) that you can add to a `datetime`.
 >
-> 🐍 **`jwt`** (PyJWT) — encodes and decodes JSON Web Tokens; `decode` checks the signature and `exp` and raises `InvalidTokenError` subclasses on failure.
+> Python: **`jwt`** (PyJWT) — encodes and decodes JSON Web Tokens; `decode` checks the signature and `exp` and raises `InvalidTokenError` subclasses on failure.
 
 ```python
 # app/api/routes/auth.py
@@ -5409,7 +5409,7 @@ async def refresh(response: Response, refresh_token: Annotated[str | None, Cooki
 app = FastAPI()
 app.include_router(router)
 ```
-> 🐍 **`next(iterator, default)`** — returns the first item of an iterator, or `default` if it's empty.
+> Python: **`next(iterator, default)`** — returns the first item of an iterator, or `default` if it's empty.
 
 #### Under the hood
 - A JWT is `base64url(header).base64url(payload).signature`. Anyone can **read** the payload; only someone with the key can make a valid signature. So put nothing secret in it.
@@ -5464,7 +5464,7 @@ Hashing is CPU-heavy and runs on the event loop in `async def`, blocking other r
 ---
 
 <a id="s8-3"></a>
-### 8.3 🟡 `get_current_user` and `get_current_active_user` dependencies
+### 8.3 (Intermediate) `get_current_user` and `get_current_active_user` dependencies
 
 #### Concept
 These two dependencies are the core of auth in FastAPI:
@@ -5527,11 +5527,11 @@ app = FastAPI()
 async def read_me(user: CurrentUser) -> UserOut:
     return UserOut.model_validate(user)
 ```
-> 🐍 **`int(x)`** — converts a string or number to an integer (raises `ValueError` if it can't).
+> Python: **`int(x)`** — converts a string or number to an integer (raises `ValueError` if it can't).
 >
-> 🐍 **`except (A, B, C)`** — one `except` clause can catch several exception types listed in a tuple.
+> Python: **`except (A, B, C)`** — one `except` clause can catch several exception types listed in a tuple.
 >
-> 🐍 **`KeyError`** — raised when a dict key is missing (`payload["sub"]`).
+> Python: **`KeyError`** — raised when a dict key is missing (`payload["sub"]`).
 
 #### Under the hood
 - The chain is `oauth2_scheme` → `get_current_user` → `get_current_active_user` → endpoint. Because `get_current_user` depends on `get_db`, the endpoint and the auth lookup share one session (5.3).
@@ -5573,7 +5573,7 @@ Both depend on `get_db`, and FastAPI caches dependency results per request, so t
 ---
 
 <a id="s8-4"></a>
-### 8.4 🔴 Role / permission checks with dependencies; OAuth2 scopes with `SecurityScopes`
+### 8.4 (Advanced) Role / permission checks with dependencies; OAuth2 scopes with `SecurityScopes`
 
 #### Concept
 Two ways to authorise, often combined:
@@ -5687,7 +5687,7 @@ Checking access to a specific resource (this conversation, this message). Use a 
 ---
 
 <a id="s8-5"></a>
-### 8.5 🟡 CORS with `CORSMiddleware`; `TrustedHostMiddleware`, `HTTPSRedirectMiddleware`
+### 8.5 (Intermediate) CORS with `CORSMiddleware`; `TrustedHostMiddleware`, `HTTPSRedirectMiddleware`
 
 #### Concept
 - **CORS**: browsers block JavaScript on `https://app.example.com` from reading responses from `https://api.example.com` unless the API sends `Access-Control-Allow-*` headers. `CORSMiddleware` answers preflight `OPTIONS` requests and adds those headers. It only matters for browsers; curl and servers ignore CORS.
@@ -5773,7 +5773,7 @@ Host-header attacks (e.g. poisoned password-reset links or caches) by rejecting 
 ---
 
 <a id="s8-6"></a>
-### 8.6 🔴 Rate limiting in FastAPI (slowapi) and verifying webhook signatures in a dependency
+### 8.6 (Advanced) Rate limiting in FastAPI (slowapi) and verifying webhook signatures in a dependency
 
 #### Concept
 - **Rate limiting:** `slowapi` (a port of Flask-Limiter) adds per-route limits with a decorator, using memory or Redis storage. The decorated endpoint must take `request: Request`. You can also write your own limiter as a dependency on top of Redis `INCR` + `EXPIRE`.
@@ -5820,17 +5820,17 @@ async def verify_signature(request: Request,
 async def sms_delivery(raw: Annotated[bytes, Depends(verify_signature)]) -> dict:
     return {"received_bytes": len(raw)}           # parse JSON from raw yourself if needed
 ```
-> 🐍 **`hmac`** — the standard library for keyed hashes; `hmac.new(key, msg, hashlib.sha256).hexdigest()` computes an HMAC-SHA256 as hex, and `hmac.compare_digest` compares in constant time.
+> Python: **`hmac`** — the standard library for keyed hashes; `hmac.new(key, msg, hashlib.sha256).hexdigest()` computes an HMAC-SHA256 as hex, and `hmac.compare_digest` compares in constant time.
 >
-> 🐍 **`hashlib`** — the standard library for hash functions such as SHA-256.
+> Python: **`hashlib`** — the standard library for hash functions such as SHA-256.
 >
-> 🐍 **`time.time()`** — the current Unix time in seconds.
+> Python: **`time.time()`** — the current Unix time in seconds.
 >
-> 🐍 **`abs(x)`** — the absolute value.
+> Python: **`abs(x)`** — the absolute value.
 >
-> 🐍 **`str.encode()`** — converts text to bytes (UTF-8 by default).
+> Python: **`str.encode()`** — converts text to bytes (UTF-8 by default).
 >
-> 🐍 **bytes literal** (`b"..."`) — a sequence of raw bytes rather than text.
+> Python: **bytes literal** (`b"..."`) — a sequence of raw bytes rather than text.
 
 #### Under the hood
 - `@limiter.limit` wraps your endpoint and finds `request` among its arguments to compute the key. That's why the parameter is required and the decorator must sit **under** `@app.post`, so FastAPI registers the wrapped function. `functools.wraps` keeps the signature visible to FastAPI.
@@ -5894,7 +5894,7 @@ Include a timestamp in the signed data and reject old ones (e.g. older than 5 mi
 This Part covers code that runs around **every** request (middleware) and around the **whole app's life** (lifespan), and where to keep shared objects (`app.state`, lifespan state, lifespan dependencies).
 
 <a id="s9-1"></a>
-### 9.1 🟡 `lifespan`: opening/closing DB pools, HTTP clients, caches
+### 9.1 (Intermediate) `lifespan`: opening/closing DB pools, HTTP clients, caches
 
 #### Concept
 Some resources should be created **once per process** and closed cleanly: DB engines, `httpx.AsyncClient`, Redis pools, ML models, caches. FastAPI gives you three ways:
@@ -5954,11 +5954,11 @@ TemplateCache = Annotated[dict[str, str], Depends(get_template_cache, scope="lif
 async def render(name: str, user: str, cache: TemplateCache) -> dict:
     return {"text": cache.get(name, "").format(name=user)}
 ```
-> 🐍 **`TypedDict`** — a type for dicts with fixed, typed keys (`state["http"]` is known to be an `AsyncClient`).
+> Python: **`TypedDict`** — a type for dicts with fixed, typed keys (`state["http"]` is known to be an `AsyncClient`).
 >
-> 🐍 **`str.format(**kw)`** — fills `{name}` placeholders in a string with the given values.
+> Python: **`str.format(**kw)`** — fills `{name}` placeholders in a string with the given values.
 >
-> 🐍 **`httpx`** — an HTTP client library with both sync and async APIs; `AsyncClient` reuses connections and must be closed.
+> Python: **`httpx`** — an HTTP client library with both sync and async APIs; `AsyncClient` reuses connections and must be closed.
 
 Old style, for recognition only:
 ```python
@@ -6026,7 +6026,7 @@ A dependency declared with `Depends(dep, scope="lifespan")` (recent FastAPI). It
 ---
 
 <a id="s9-2"></a>
-### 9.2 🟡 `app.state` and `request.state`
+### 9.2 (Intermediate) `app.state` and `request.state`
 
 #### Concept
 | | `app.state` | `request.state` |
@@ -6076,7 +6076,7 @@ async def send(request: Request,
     return {"count_this_worker": request.app.state.message_counter,
             "client_version": version, "elapsed_ms": round(elapsed * 1000, 2)}
 ```
-> 🐍 **`round(x, n)`** — rounds a number to `n` decimal places.
+> Python: **`round(x, n)`** — rounds a number to `n` decimal places.
 
 #### Under the hood
 - `request.state` is stored in `scope["state"]`, a dict shared by all the ASGI layers that handle that request. That's how middleware and endpoints (and the lifespan state copy) see the same values, including pure ASGI middleware that writes `scope["state"]` directly.
@@ -6115,7 +6115,7 @@ Type safety, a single place to change, test overrides, and it shows clearly whic
 ---
 
 <a id="s9-3"></a>
-### 9.3 🔴 Writing custom middleware: `@app.middleware("http")`, `BaseHTTPMiddleware`, pure ASGI
+### 9.3 (Advanced) Writing custom middleware: `@app.middleware("http")`, `BaseHTTPMiddleware`, pure ASGI
 
 #### Concept
 | Style | Shape | Pros | Cons |
@@ -6183,9 +6183,9 @@ app.add_middleware(TimingMiddleware)
 async def health() -> dict:
     return {"ok": True}
 ```
-> 🐍 **`dict.setdefault(key, default)`** — returns the value for `key`, first inserting `default` if the key is missing.
+> Python: **`dict.setdefault(key, default)`** — returns the value for `key`, first inserting `default` if the key is missing.
 >
-> 🐍 **nested function** — a `def` inside another function; here `send_wrapper` can use `start` and `send` from the outer function.
+> Python: **nested function** — a `def` inside another function; here `send_wrapper` can use `start` and `send` from the outer function.
 
 #### Under the hood
 - `add_middleware` stores `Middleware(cls, **options)` in `app.user_middleware`. The stack is built (once) on the first request, and adding middleware after the app has started raises an error.
@@ -6233,7 +6233,7 @@ Yes: return a response without calling `call_next` (or without calling `self.app
 ---
 
 <a id="s9-4"></a>
-### 9.4 🔴 Request IDs, timing and logging middleware with `contextvars`
+### 9.4 (Advanced) Request IDs, timing and logging middleware with `contextvars`
 
 #### Concept
 To trace one request through your logs, give each request an ID (reuse the incoming `X-Request-ID` from the load balancer, or create one), return it in the response, and include it in **every log line**, including logs from deep in services that don't know about `Request`.
@@ -6301,15 +6301,15 @@ async def send_message(body: str) -> dict:
     logging.getLogger("app.messages").info("sending message of %d chars", len(body))
     return {"request_id": request_id_var.get()}            # same ID, no Request needed
 ```
-> 🐍 **`contextvars.ContextVar`** — a variable whose value is separate for each async task/context; `.set()` returns a token, `.get()` reads, `.reset(token)` restores the old value.
+> Python: **`contextvars.ContextVar`** — a variable whose value is separate for each async task/context; `.set()` returns a token, `.get()` reads, `.reset(token)` restores the old value.
 >
-> 🐍 **`logging.Filter`** — a class whose `filter(record)` can change or drop log records; here it adds `request_id`.
+> Python: **`logging.Filter`** — a class whose `filter(record)` can change or drop log records; here it adds `request_id`.
 >
-> 🐍 **`nonlocal`** — lets a nested function assign to a variable of the enclosing function.
+> Python: **`nonlocal`** — lets a nested function assign to a variable of the enclosing function.
 >
-> 🐍 **`bytes.decode()`** — converts bytes to text (UTF-8 by default).
+> Python: **`bytes.decode()`** — converts bytes to text (UTF-8 by default).
 >
-> 🐍 **`%` log formatting** (`"%s %d"`) — logging fills the placeholders only if the message is actually emitted.
+> Python: **`%` log formatting** (`"%s %d"`) — logging fills the placeholders only if the message is actually emitted.
 
 Output:
 ```text
@@ -6358,7 +6358,7 @@ Yes. Starlette/AnyIO copy the current context into the worker thread.
 ---
 
 <a id="s9-5"></a>
-### 9.5 🟡 `GZipMiddleware` and middleware order
+### 9.5 (Intermediate) `GZipMiddleware` and middleware order
 
 #### Concept
 `GZipMiddleware` compresses responses when the client sends `Accept-Encoding: gzip` and the body is larger than `minimum_size` (500 bytes by default). Current Starlette skips content types that don't benefit, such as images, archives and **`text/event-stream`** (so SSE isn't held up by buffering), via `exclude_content_types`.
@@ -6407,7 +6407,7 @@ app2 = FastAPI(middleware=[
 async def big(cid: int) -> list[dict]:
     return [{"id": i, "body": "x" * 100} for i in range(100)]   # ~13 KB → gzipped
 ```
-> 🐍 **string repetition** (`"x" * 100`) — repeats a string 100 times.
+> Python: **string repetition** (`"x" * 100`) — repeats a string 100 times.
 
 #### Under the hood
 - `build_middleware_stack()` does `for cls, args, kwargs in reversed(middleware): app = cls(app, ...)`, so the first item of the list ends up outermost. `add_middleware` **inserts at position 0**, which is why the last call is outermost.
@@ -6463,7 +6463,7 @@ Usually at the reverse proxy or CDN, which is faster and keeps CPU off the Pytho
 This Part covers background work, real-time channels (WebSockets, SSE), outgoing HTTP calls, file uploads and concurrency inside a request: the features that make the messaging API feel alive.
 
 <a id="s10-1"></a>
-### 10.1 🟡 `BackgroundTasks`: how it works, its limits, when to switch to a real task queue
+### 10.1 (Intermediate) `BackgroundTasks`: how it works, its limits, when to switch to a real task queue
 
 #### Concept
 `BackgroundTasks` runs functions **after the response has been sent**, in the same process. The client doesn't wait for them. Use it for small fire-and-forget work tied to a request: send a notification email, write an audit row, invalidate a cache.
@@ -6512,7 +6512,7 @@ async def send_message(cid: int, body: str, background: BackgroundTasks,
     background.add_task(write_audit, 1, f"sent {message_id}")
     return {"id": message_id}                                    # client gets this immediately
 ```
-> 🐍 **`%r`** — a format placeholder that inserts `repr(value)` (with quotes for strings).
+> Python: **`%r`** — a format placeholder that inserts `repr(value)` (with quotes for strings).
 
 #### Under the hood
 - FastAPI creates **one** `BackgroundTasks` per request and passes the same object to the endpoint and every dependency that asks for it. After your function returns, it's attached to the response (`response.background`).
@@ -6561,7 +6561,7 @@ Both work: async tasks run on the event loop (must not block), sync tasks run in
 ---
 
 <a id="s10-2"></a>
-### 10.2 🔴 WebSockets: connect, receive, send, broadcast, auth, disconnect handling
+### 10.2 (Advanced) WebSockets: connect, receive, send, broadcast, auth, disconnect handling
 
 #### Concept
 A WebSocket is a long-lived, two-way connection. In FastAPI: `@app.websocket(path)` with a `websocket: WebSocket` parameter, `await websocket.accept()`, then a loop of `receive_*` / `send_*` until `WebSocketDisconnect` is raised.
@@ -6626,15 +6626,15 @@ async def conversation_ws(websocket: WebSocket, cid: int,
         manager.disconnect(cid, websocket)
         await manager.broadcast(cid, {"type": "left", "user_id": user_id})
 ```
-> 🐍 **`defaultdict(set)`** (`collections`) — a dict that creates an empty `set` for a key the first time you access it.
+> Python: **`defaultdict(set)`** (`collections`) — a dict that creates an empty `set` for a key the first time you access it.
 >
-> 🐍 **`set.discard(x)`** — removes `x` if present, without error if it isn't.
+> Python: **`set.discard(x)`** — removes `x` if present, without error if it isn't.
 >
-> 🐍 **`zip(a, b)`** — pairs items from several iterables, position by position.
+> Python: **`zip(a, b)`** — pairs items from several iterables, position by position.
 >
-> 🐍 **`*(generator)` in a call** — unpacks the items as separate positional arguments.
+> Python: **`*(generator)` in a call** — unpacks the items as separate positional arguments.
 >
-> 🐍 **`while True`** — a loop that runs until something inside it `break`s, `return`s or raises.
+> Python: **`while True`** — a loop that runs until something inside it `break`s, `return`s or raises.
 
 Client (browser): `new WebSocket("wss://api.example.com/ws/conversations/10?token=tok-ana")`.
 
@@ -6687,7 +6687,7 @@ Yes. Dependencies, path, query, header and cookie params all work; raise `WebSoc
 ---
 
 <a id="s10-3"></a>
-### 10.3 🟡 Server-Sent Events and `StreamingResponse`
+### 10.3 (Intermediate) Server-Sent Events and `StreamingResponse`
 
 #### Concept
 **SSE** is a one-way server → client stream over plain HTTP (`text/event-stream`). The browser's `EventSource` reconnects automatically and sends `Last-Event-ID`. It suits live notifications, typing indicators and streaming AI or LLM output: anything where the client doesn't need to send messages back on the same channel.
@@ -6739,7 +6739,7 @@ async def legacy_stream() -> StreamingResponse:
     return StreamingResponse(events(), media_type="text/event-stream",
                              headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 ```
-> 🐍 **`{{` / `}}` in f-strings** — write a literal brace inside an f-string.
+> Python: **`{{` / `}}` in f-strings** — write a literal brace inside an f-string.
 
 Wire output of `/notifications/stream`:
 ```text
@@ -6794,7 +6794,7 @@ Something in between is buffering: a reverse proxy, compression middleware or a 
 ---
 
 <a id="s10-4"></a>
-### 10.4 🟡 Async HTTP calls from endpoints with a shared `httpx.AsyncClient` (created in lifespan)
+### 10.4 (Intermediate) Async HTTP calls from endpoints with a shared `httpx.AsyncClient` (created in lifespan)
 
 #### Concept
 When your API calls other services (SMS provider, link preview, push notifications), use **one** `httpx.AsyncClient` per process, created in lifespan and closed on shutdown. It keeps a connection pool (reusing TCP+TLS connections), and you set timeouts and limits once. Give it to endpoints through a dependency, so tests can swap in an `httpx.MockTransport`.
@@ -6888,7 +6888,7 @@ Override the client dependency with an `httpx.AsyncClient(transport=httpx.MockTr
 ---
 
 <a id="s10-5"></a>
-### 10.5 🟡 File uploads: `UploadFile`, size limits, saving or streaming to storage
+### 10.5 (Intermediate) File uploads: `UploadFile`, size limits, saving or streaming to storage
 
 #### Concept
 - `UploadFile` gives you a spooled temp file plus `filename`, `content_type`, `size` and `headers`. Read it **in chunks** to save it, never `await file.read()` all at once for big files.
@@ -6940,15 +6940,15 @@ async def raw_upload(name: str, request: Request) -> dict:     # no multipart pa
         size += len(chunk)
     return {"name": name, "received": size}
 ```
-> 🐍 **`pathlib.Path`** — an object for file-system paths; `/` joins parts, `.suffix` is the extension, `.mkdir()` creates the folder.
+> Python: **`pathlib.Path`** — an object for file-system paths; `/` joins parts, `.suffix` is the extension, `.mkdir()` creates the folder.
 >
-> 🐍 **walrus operator** (`while chunk := ...`) — assigns a value and uses it in the same expression; here it loops until `read` returns empty bytes.
+> Python: **walrus operator** (`while chunk := ...`) — assigns a value and uses it in the same expression; here it loops until `read` returns empty bytes.
 >
-> 🐍 **`async for`** — loops over an async iterator, awaiting each item.
+> Python: **`async for`** — loops over an async iterator, awaiting each item.
 >
-> 🐍 **`anyio`** — the async library Starlette runs on; `anyio.open_file` gives async file I/O (done in threads), `anyio.Path` is an async `Path`.
+> Python: **`anyio`** — the async library Starlette runs on; `anyio.open_file` gives async file I/O (done in threads), `anyio.Path` is an async `Path`.
 >
-> 🐍 **`bytes.startswith(prefix)`** — checks whether the bytes begin with `prefix`.
+> Python: **`bytes.startswith(prefix)`** — checks whether the bytes begin with `prefix`.
 
 #### Under the hood
 - Multipart parsing (`python-multipart`) runs **before** your endpoint. Each file is written to a `SpooledTemporaryFile` (in memory up to 1 MB, then on disk), so by the time your code runs the whole upload has already been received. `max_body_size` stops the upload *while* it's arriving; checking `size` in your loop only catches it afterwards.
@@ -6998,7 +6998,7 @@ Look at its magic bytes (file signature), not just the client's `Content-Type`. 
 ---
 
 <a id="s10-6"></a>
-### 10.6 🔴 Concurrency inside an endpoint: `asyncio.gather`, timeouts
+### 10.6 (Advanced) Concurrency inside an endpoint: `asyncio.gather`, timeouts
 
 #### Concept
 When one request needs several **independent** I/O operations (load a conversation, its members and unread count; call two services), run them **at the same time** instead of one after another.
@@ -7071,17 +7071,17 @@ async def expensive_report_slot() -> None:             # e.g. a heavy query
 async def daily_report() -> dict:                      # at most 2 run at once per worker
     return {"ok": True}
 ```
-> 🐍 **`asyncio.gather(*aws)`** — runs awaitables concurrently and returns their results as a list, in the same order.
+> Python: **`asyncio.gather(*aws)`** — runs awaitables concurrently and returns their results as a list, in the same order.
 >
-> 🐍 **`asyncio.timeout(s)`** — an async context manager (3.11+) that cancels the block and raises `TimeoutError` after `s` seconds.
+> Python: **`asyncio.timeout(s)`** — an async context manager (3.11+) that cancels the block and raises `TimeoutError` after `s` seconds.
 >
-> 🐍 **`asyncio.TaskGroup`** — runs tasks as a group (3.11+); leaving the block waits for all, and one failure cancels the rest.
+> Python: **`asyncio.TaskGroup`** — runs tasks as a group (3.11+); leaving the block waits for all, and one failure cancels the rest.
 >
-> 🐍 **`asyncio.Semaphore(n)`** — a counter that lets at most `n` coroutines into an `async with` block at a time.
+> Python: **`asyncio.Semaphore(n)`** — a counter that lets at most `n` coroutines into an `async with` block at a time.
 >
-> 🐍 **`except*`** — catches matching exceptions out of an `ExceptionGroup` (raised by `TaskGroup`); `eg.exceptions` lists them.
+> Python: **`except*`** — catches matching exceptions out of an `ExceptionGroup` (raised by `TaskGroup`); `eg.exceptions` lists them.
 >
-> 🐍 **`OSError`** — the built-in base class for system and network errors (`ConnectionError` is a subclass).
+> Python: **`OSError`** — the built-in base class for system and network errors (`ConnectionError` is a subclass).
 
 #### Under the hood
 - `gather` wraps each coroutine in a Task, so they run interleaved on the same event loop. The total time is about the slowest one, not the sum.
@@ -7157,7 +7157,7 @@ asyncio_default_fixture_loop_scope = "function"
 ```
 
 <a id="s11-1"></a>
-### 11.1 🟢 `TestClient` basics
+### 11.1 (Basic) `TestClient` basics
 
 #### Concept
 `fastapi.testclient.TestClient` (from Starlette, built on `httpx`) calls your app **in process**: no server, no network. You write normal **sync** tests: `client.get(...)`, `client.post(json=...)`, then check `status_code`, `json()` and `headers`.
@@ -7214,7 +7214,7 @@ def test_validation_error_is_422() -> None:
     assert r.status_code == 422
     assert r.json()["detail"][0]["loc"] == ["body", "body"]
 ```
-> 🐍 **pytest** — the standard Python test runner: any `test_*` function in a `test_*.py` file is a test, and a plain `assert` is the check.
+> Python: **pytest** — the standard Python test runner: any `test_*` function in a `test_*.py` file is a test, and a plain `assert` is the check.
 
 #### Under the hood
 `TestClient` is an `httpx.Client` with a transport that turns each request into an ASGI `scope`/`receive`/`send` call on your app. Because your app is async, it runs the app in an AnyIO **portal**: a separate thread with its own event loop. That's why sync tests can call async apps.
@@ -7255,7 +7255,7 @@ It runs the app on an event loop in a background thread (an AnyIO blocking porta
 ---
 
 <a id="s11-2"></a>
-### 11.2 🟡 Async tests with `httpx.AsyncClient` + `ASGITransport` and pytest-asyncio / anyio
+### 11.2 (Intermediate) Async tests with `httpx.AsyncClient` + `ASGITransport` and pytest-asyncio / anyio
 
 #### Concept
 When the test itself must be `async` (to await async fixtures like a DB session, or to share the same event loop with the app), use `httpx.AsyncClient(transport=ASGITransport(app=app))`. It calls the app directly **in the test's event loop**.
@@ -7307,9 +7307,9 @@ async def test_motd(client: AsyncClient) -> None:    # auto mode: no marker need
     assert r.status_code == 200
     assert r.json()["motd"].startswith("Welcome")
 ```
-> 🐍 **`@pytest.fixture`** — marks a function that prepares something for tests; a test receives it by naming it as a parameter, and code after `yield` in the fixture is cleanup.
+> Python: **`@pytest.fixture`** — marks a function that prepares something for tests; a test receives it by naming it as a parameter, and code after `yield` in the fixture is cleanup.
 >
-> 🐍 **`str.startswith(prefix)`** — `True` if the string begins with `prefix`.
+> Python: **`str.startswith(prefix)`** — `True` if the string begins with `prefix`.
 
 #### Under the hood
 - `ASGITransport` builds the ASGI scope for each request and awaits `app(scope, receive, send)` directly, with no thread and no portal.
@@ -7352,7 +7352,7 @@ Not with plain httpx. Use `TestClient.websocket_connect` (or a plugin like `http
 ---
 
 <a id="s11-3"></a>
-### 11.3 🔴 Test database setup and per-test rollback with dependency overrides
+### 11.3 (Advanced) Test database setup and per-test rollback with dependency overrides
 
 #### Concept
 Tests should run against a real database engine (same SQL behaviour), but **each test must start clean**. The standard pattern:
@@ -7475,7 +7475,7 @@ SQL behaviour differs (types, constraints, case-insensitive matching, JSON, lock
 ---
 
 <a id="s11-4"></a>
-### 11.4 🔴 Testing auth-protected routes, WebSockets, background tasks and exception handlers
+### 11.4 (Advanced) Testing auth-protected routes, WebSockets, background tasks and exception handlers
 
 #### Concept
 | What | How |
@@ -7565,7 +7565,7 @@ def test_handler_formats_500(client: TestClient) -> None:
     r = client.get("/boom")
     assert (r.status_code, r.json()) == (500, {"error": "internal_error"})
 ```
-> 🐍 **`@pytest.mark.parametrize`** — runs the same test once per set of values given.
+> Python: **`@pytest.mark.parametrize`** — runs the same test once per set of values given.
 
 Testing the **real** JWT flow (one end-to-end test):
 ```python
@@ -7630,7 +7630,7 @@ Create the client with `raise_server_exceptions=False`, call a route that raises
 ---
 
 <a id="s11-5"></a>
-### 11.5 🟡 Fixtures and factories for clean tests
+### 11.5 (Intermediate) Fixtures and factories for clean tests
 
 #### Concept
 - **Fixtures** (in `tests/conftest.py`, shared by all tests in the folder): app, client, DB session, logged-in users, fake services. Use `yield` fixtures for setup and teardown, and choose a **scope** (`function` by default; `module`/`session` for expensive things).
@@ -7677,13 +7677,13 @@ def make_message(db_session: AsyncSession, make_user: UserFactory) -> MessageFac
         return msg
     return _make
 ```
-> 🐍 **`itertools.count(start)`** — an endless counter; `next()` on it gives 1, 2, 3, …
+> Python: **`itertools.count(start)`** — an endless counter; `next()` on it gives 1, 2, 3, …
 >
-> 🐍 **dict merge** (`a | b`) — a new dict with the keys of both; values from `b` win.
+> Python: **dict merge** (`a | b`) — a new dict with the keys of both; values from `b` win.
 >
-> 🐍 **`Awaitable[T]`** — the type of something you can `await` to get a `T`.
+> Python: **`Awaitable[T]`** — the type of something you can `await` to get a `T`.
 >
-> 🐍 **`conftest.py`** — a file pytest loads automatically; fixtures defined there are available to every test in that folder.
+> Python: **`conftest.py`** — a file pytest loads automatically; fixtures defined there are available to every test in that folder.
 
 ```python
 # tests/test_with_factories.py
@@ -7757,7 +7757,7 @@ Both are resolved by name or declaration, can depend on each other, are cached p
 The features in this Part separate a working FastAPI app from a polished, production-ready one: custom route classes, sub-applications, a carefully shaped OpenAPI schema, generated clients, performance tuning and deployment.
 
 <a id="s12-1"></a>
-### 12.1 🔴 Custom `APIRoute` classes (e.g. logging or timing request bodies)
+### 12.1 (Advanced) Custom `APIRoute` classes (e.g. logging or timing request bodies)
 
 #### Concept
 An `APIRoute` subclass can wrap the handler of **every route that uses it**, with the parsed `Request` and the final `Response` both available. Unlike middleware, it:
@@ -7815,7 +7815,7 @@ app.include_router(webhooks)
 async def health() -> dict:
     return {"ok": True, "example": json.dumps({"a": 1})}
 ```
-> 🐍 **`json`** — the standard library for JSON; `json.dumps(obj)` turns Python data into a JSON string.
+> Python: **`json`** — the standard library for JSON; `json.dumps(obj)` turns Python data into a JSON string.
 
 #### Under the hood
 - `APIRoute.__init__` calls `self.get_route_handler()` once and wraps the result in Starlette's `request_response`, so your wrapper runs for every request to that route.
@@ -7858,7 +7858,7 @@ Yes. `await request.body()` caches the bytes on the request and FastAPI's body p
 ---
 
 <a id="s12-2"></a>
-### 12.2 🟡 Sub-applications and `app.mount` (static files, other ASGI apps)
+### 12.2 (Intermediate) Sub-applications and `app.mount` (static files, other ASGI apps)
 
 #### Concept
 `app.mount(path, asgi_app)` sends **everything under a path prefix** to another ASGI app. FastAPI doesn't look inside it: no dependencies, no OpenAPI merging.
@@ -7905,7 +7905,7 @@ async def conversations() -> list[dict]:
 app.mount("/static", StaticFiles(directory="static"), name="static")  # GET /static/hello.txt
 app.mount("/admin", admin)                                            # GET /admin/stats
 ```
-> 🐍 **`Path.write_text(s)`** — writes a string to a file, creating or replacing it.
+> Python: **`Path.write_text(s)`** — writes a string to a file, creating or replacing it.
 
 #### Under the hood
 - A `Mount` route matches the prefix, then calls the sub-app with `scope["root_path"]` extended by the prefix and `scope["path"]` unchanged. Starlette's routing uses `root_path` to work out the remaining path. The sub-app's docs use `root_path` to find its own `openapi.json`.
@@ -7948,7 +7948,7 @@ Mount the Flask app under a prefix (or at `/` after the new routes) through a WS
 ---
 
 <a id="s12-3"></a>
-### 12.3 🟡 OpenAPI customisation: metadata, tags, examples, `openapi_extra`, hiding routes, custom `openapi()`, auth in Swagger
+### 12.3 (Intermediate) OpenAPI customisation: metadata, tags, examples, `openapi_extra`, hiding routes, custom `openapi()`, auth in Swagger
 
 #### Concept
 The OpenAPI schema is a public contract, and tools (client generators, API gateways, docs portals) read it. The levers you have:
@@ -8001,7 +8001,7 @@ class MessageIn(BaseModel):
           openapi_extra={"x-rate-limit": "20/minute"})
 async def send_message(payload: Annotated[MessageIn, Body(openapi_examples={
         "short": {"summary": "Short text", "value": {"conversation_id": 10, "body": "Hi"}},
-        "emoji": {"summary": "With emoji", "value": {"conversation_id": 10, "body": "🎉"}}})]) -> dict:
+        "excited": {"summary": "Excited", "value": {"conversation_id": 10, "body": "Hooray!"}}})]) -> dict:
     return {"sent": True}
 
 
@@ -8097,7 +8097,7 @@ Client generators use them as method names. `generate_unique_id_function` lets y
 ---
 
 <a id="s12-4"></a>
-### 12.4 🟡 Generating API clients from the OpenAPI schema
+### 12.4 (Intermediate) Generating API clients from the OpenAPI schema
 
 #### Concept
 Since FastAPI produces an accurate OpenAPI schema, you can **generate typed clients** for your frontend or other services instead of writing them by hand. The generated client changes whenever the API changes, so type errors show up in the frontend at build time.
@@ -8139,7 +8139,7 @@ async def get_message(message_id: int) -> MessageOut:
 if __name__ == "__main__":
     print(json.dumps(app.openapi(), indent=2))
 ```
-> 🐍 **`if __name__ == "__main__":`** — runs the block only when the file is executed directly, not when it's imported.
+> Python: **`if __name__ == "__main__":`** — runs the block only when the file is executed directly, not when it's imported.
 
 Generate clients:
 ```bash
@@ -8189,7 +8189,7 @@ Whether a model that differs on input vs output (defaults, computed fields) gets
 ---
 
 <a id="s12-5"></a>
-### 12.5 🔴 Performance tuning specific to FastAPI
+### 12.5 (Advanced) Performance tuning specific to FastAPI
 
 #### Concept
 Most FastAPI performance problems are self-inflicted. In order of impact:
@@ -8300,7 +8300,7 @@ A faster drop-in event loop (built on libuv) used by Uvicorn when installed. Tog
 ---
 
 <a id="s12-6"></a>
-### 12.6 🟡 Running in production: `fastapi run`, Uvicorn/Gunicorn settings, a minimal Dockerfile
+### 12.6 (Intermediate) Running in production: `fastapi run`, Uvicorn/Gunicorn settings, a minimal Dockerfile
 
 #### Concept
 | Command | Use |
@@ -8413,7 +8413,7 @@ When a proxy serves the app under a prefix (e.g. `/api`), `root_path` tells Fast
 ---
 
 <a id="s12-7"></a>
-### 12.7 🔴 FastAPI on AWS Lambda with Mangum (just the FastAPI side)
+### 12.7 (Advanced) FastAPI on AWS Lambda with Mangum (just the FastAPI side)
 
 #### Concept
 **Mangum** is an adapter that turns Lambda events (API Gateway REST/HTTP API, Function URLs, ALB) into ASGI calls to your app, and the response back into a Lambda result. Your FastAPI code stays the same; you export `handler = Mangum(app)`.
@@ -8731,7 +8731,7 @@ def register_exception_handlers(app: FastAPI) -> None:
         log.exception("Unhandled error on %s %s", request.method, request.url.path)
         return envelope(500, "internal_error", "Something went wrong")
 ```
-> 🐍 **`map(fn, iterable)`** — applies `fn` to every item, lazily (`map(str, loc)` turns each part into a string).
+> Python: **`map(fn, iterable)`** — applies `fn` to every item, lazily (`map(str, loc)` turns each part into a string).
 
 ---
 
@@ -8940,7 +8940,7 @@ class TemplateRender(BaseModel):
         # Plain replacement on purpose: str.format() on user content could read attributes.
         return VAR.sub(lambda m: self.variables.get(m.group(1), m.group(0)), content)
 ```
-> 🐍 **`re`** — the standard regular-expression library; `re.compile` builds a pattern, `.search` finds a match, `.sub` replaces matches (here with a function).
+> Python: **`re`** — the standard regular-expression library; `re.compile` builds a pattern, `.search` finds a match, `.sub` replaces matches (here with a function).
 
 ---
 
@@ -9065,7 +9065,7 @@ async def delete(db: AsyncSession, message_id: int, user: User) -> int:
     await db.commit()
     return conv_id
 ```
-> 🐍 **`tuple[A, B]`** — the type of a fixed-size tuple whose first item is `A` and second is `B`.
+> Python: **`tuple[A, B]`** — the type of a fixed-size tuple whose first item is `A` and second is `B`.
 
 ---
 
@@ -9489,9 +9489,9 @@ def signup(client: TestClient) -> Callable[[str], dict]:
                 "headers": {"Authorization": f"Bearer {token}"}}
     return _signup
 ```
-> 🐍 **`os.environ`** — a dict-like view of the process's environment variables; changing it affects code that reads settings afterwards.
+> Python: **`os.environ`** — a dict-like view of the process's environment variables; changing it affects code that reads settings afterwards.
 >
-> 🐍 **`Path.unlink(missing_ok=True)`** — deletes a file, without error if it doesn't exist.
+> Python: **`Path.unlink(missing_ok=True)`** — deletes a file, without error if it doesn't exist.
 
 ### `tests/test_messaging.py`
 ```python
@@ -10331,7 +10331,7 @@ MemberConv  = Annotated[Conversation, Depends(get_member_conversation)]  # load 
 ---
 
 <a id="appendix-b"></a>
-## Appendix B — Alphabetical index of 🐍 Python one-liners
+## Appendix B — Alphabetical index of Python one-liners
 
 | Python feature | First explained in |
 |---|---|
